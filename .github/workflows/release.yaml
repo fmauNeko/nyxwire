@@ -18,7 +18,7 @@ concurrency:
 jobs:
   select:
     name: Select mode
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -48,7 +48,7 @@ jobs:
     name: Version pull request
     needs: select
     if: needs.select.outputs.mode == 'version'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: write
@@ -81,7 +81,7 @@ jobs:
     # npm only trusts this workflow for packages that already exist: the first version of each is
     # published by hand (see the README), then the NPM_TRUSTED_PUBLISHING variable turns this on.
     if: needs.select.outputs.mode == 'publish' && vars.NPM_TRUSTED_PUBLISHING == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
       contents: write # git tags and GitHub releases
