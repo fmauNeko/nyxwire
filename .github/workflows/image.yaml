@@ -202,7 +202,9 @@ jobs:
               echo "Pinned $TAG in $(cat commit.txt)"
               exit 0
             fi
-            if ! grep -q 'Expected branch to point to' error.txt; then
+            # GitHub refuses the commit when main no longer points to $head, and it has reworded that
+            # refusal before: retry whenever main moved, and fail on any other error.
+            if [ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$head" ]; then
               cat error.txt >&2
               exit 1
             fi
