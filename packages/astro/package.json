@@ -1,6 +1,6 @@
 {
   "name": "@nyxwire/astro",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Nyxwire for Astro: an integration, a page layout and a flavor switcher that never flashes the wrong theme.",
   "keywords": [
     "nyxwire",
