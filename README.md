@@ -104,7 +104,7 @@ Every package ships Markdown docs for its exact version in `dist/docs/`, generat
 
 ## Development
 
-Requirements: Node.js 22.18 or newer and pnpm 10 (pinned in `packageManager`).
+Requirements: Node.js 22.18 or newer and pnpm 12 (pinned in `packageManager`).
 
 ```sh
 pnpm install

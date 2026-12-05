@@ -37,7 +37,7 @@ RUN pnpm build
 # stage runs them from.
 FROM build AS mcp-files
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
-    pnpm --filter @nyxwire/cli deploy --prod --legacy --store-dir /pnpm/store /app
+    pnpm --filter @nyxwire/cli deploy --prod --store-dir /pnpm/store /app
 
 FROM build AS docs
 # The public URL of the docs, for their sitemap and canonical links. Unset or empty, the docs are

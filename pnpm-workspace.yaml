@@ -49,8 +49,12 @@ overrides:
   'js-beautify>glob': ^15.0.0
   'editorconfig>minimatch': ^11.0.10
 
-onlyBuiltDependencies: []
+# No dependency runs its build scripts, and an install fails on a build script not listed here.
+# @parcel/watcher (through @tailwindcss/cli) installs a prebuilt binary; its install script only
+# compiles one when npm_config_build_from_source is set.
+allowBuilds:
+  '@parcel/watcher': false
 
-# pnpm 11 and later refuse versions published less than a day ago, lockfile entries included.
-# Holding pnpm 10 to the same rule keeps the lockfile installable after the upgrade.
+# Versions published less than a day ago are refused, lockfile entries included (pnpm's default,
+# kept explicit).
 minimumReleaseAge: 1440
