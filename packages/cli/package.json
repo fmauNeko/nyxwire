@@ -1,6 +1,6 @@
 {
   "name": "@nyxwire/cli",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Nyxwire for coding agents: writes a version-matched docs index into AGENTS.md and serves Nyxwire's docs over MCP.",
   "keywords": [
     "nyxwire",
