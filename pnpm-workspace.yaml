@@ -46,7 +46,7 @@ catalog:
 overrides:
   # js-beautify 2.0.3, the latest, still requires glob 13 and editorconfig 3 (minimatch 10), which
   # Dependabot flags. Only its CLI loads them; @vue/test-utils uses its formatter.
-  'js-beautify>glob': ^14.0.6
+  'js-beautify>glob': ^15.0.0
   'editorconfig>minimatch': ^11.0.10
 
 onlyBuiltDependencies: []
