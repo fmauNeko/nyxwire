@@ -50,3 +50,7 @@ overrides:
   'editorconfig>minimatch': ^11.0.10
 
 onlyBuiltDependencies: []
+
+# pnpm 11 and later refuse versions published less than a day ago, lockfile entries included.
+# Holding pnpm 10 to the same rule keeps the lockfile installable after the upgrade.
+minimumReleaseAge: 1440
