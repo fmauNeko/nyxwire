@@ -20,7 +20,7 @@ catalog:
   tailwind-merge: 3.7.3
   tailwind-variants: 4.1.0
   astro: 7.4.14
-  vue: 3.5.46
+  vue: 3.5.47
   reka-ui: 2.12.0
   '@internationalized/date': ^3.12.4
   '@vueuse/core': ^15.0.0
