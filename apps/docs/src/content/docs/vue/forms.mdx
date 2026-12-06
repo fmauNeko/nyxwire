@@ -360,13 +360,13 @@ Entering a character moves focus to the next cell, Backspace goes back, and past
 </NwTagsInput>
 ```
 
-| Component / prop   | Type                   | Default        | Effect                  |
-| ------------------ | ---------------------- | -------------- | ----------------------- |
-| Root `size`        | `'sm' \| 'md' \| 'lg'` | `'md'`         | Box and type dimensions |
-| ItemDelete `label` | `string`               | `'Remove tag'` | Delete control name     |
-| Clear `label`      | `string`               | `'Clear tags'` | Clear control name      |
+| Component / prop   | Type                   | Default             | Effect                  |
+| ------------------ | ---------------------- | ------------------- | ----------------------- |
+| Root `size`        | `'sm' \| 'md' \| 'lg'` | `'md'`              | Box and type dimensions |
+| ItemDelete `label` | `string`               | `Remove` + tag text | Delete control name     |
+| Clear `label`      | `string`               | `'Clear tags'`      | Clear control name      |
 
-Remaining generic `TagsInputRootProps<T>` and emits pass through; `T` is `string` by default and can also be a number, a bigint or a record. Enter adds the typed tag, and `delimiter` or `addOnPaste` add more ways in. Backspace in an empty input selects the last tag and a second Backspace removes it; the arrow keys move between tags. The delete part removes its value and Clear empties the model; both disable with the root. Give removals value-specific names, as the demo does, and label the text input separately from its placeholder.
+Remaining generic `TagsInputRootProps<T>` and emits pass through; `T` is `string` by default and can also be a number, a bigint or a record. Enter adds the typed tag, and `delimiter` or `addOnPaste` add more ways in. Backspace in an empty input selects the last tag and a second Backspace removes it; the arrow keys move between tags. The delete part removes its value and Clear empties the model; both disable with the root. Each delete part is named after its tag (`Remove eu-north`) unless `label` replaces that name; label the text input separately from its placeholder.
 
 ## NwEditable
 

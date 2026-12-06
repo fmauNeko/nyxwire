@@ -65,7 +65,7 @@ const submitted = ref(false)
           <NwLabel for="node-tags">Tags</NwLabel>
           <NwTagsInput id="node-tags" v-model="tags">
             <NwTagsInputItem v-for="tag in tags" :key="tag" :value="tag"
-              ><NwTagsInputItemText /><NwTagsInputItemDelete :label="`Remove ${tag}`"
+              ><NwTagsInputItemText /><NwTagsInputItemDelete
             /></NwTagsInputItem>
             <NwTagsInputInput placeholder="Add a tag, then Enter" /><NwTagsInputClear />
           </NwTagsInput>

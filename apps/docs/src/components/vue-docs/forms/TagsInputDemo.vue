@@ -16,7 +16,7 @@ const regions = ref(['eu-north', 'us-east'])
   <NwProvider>
     <NwTagsInput v-model="regions" class="w-full max-w-sm">
       <NwTagsInputItem v-for="region in regions" :key="region" :value="region">
-        <NwTagsInputItemText /><NwTagsInputItemDelete :label="`Remove ${region}`" />
+        <NwTagsInputItemText /><NwTagsInputItemDelete />
       </NwTagsInputItem>
       <NwTagsInputInput aria-label="Failover regions" placeholder="Add a region, then Enter" />
       <NwTagsInputClear />
