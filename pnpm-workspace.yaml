@@ -30,7 +30,7 @@ catalog:
   vitest-browser-vue: 3.1.0
   playwright: 1.65.2
   axe-core: 4.14.1
-  vue-tsc: 3.3.14
+  vue-tsc: 3.4.0
   '@astrojs/starlight': 0.43.2
   '@astrojs/vue': 7.1.6
   '@astrojs/mdx': 8.1.6
@@ -40,7 +40,7 @@ catalog:
   '@lucide/vue': 1.87.0
   '@changesets/cli': 3.1.0
   '@modelcontextprotocol/sdk': 1.32.2
-  vue-component-meta: 3.3.14
+  vue-component-meta: 3.4.0
   zod: 4.6.7
 
 overrides:
