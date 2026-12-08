@@ -115,7 +115,8 @@ export function buildIndex(
     const version = shared === undefined ? ` (${pkg.version})` : ''
     lines.push(`|${pkg.short}/dist/docs${version}:{${compressFiles(files)}}`)
   }
-  return [START_MARKER, ...lines, END_MARKER].join('\n')
+  // Blank lines around the index match Prettier's Markdown output, so formatting keeps it current.
+  return [START_MARKER, '', ...lines, '', END_MARKER].join('\n')
 }
 
 /** Replaces the marked block, or appends one; everything else stays byte for byte. */
