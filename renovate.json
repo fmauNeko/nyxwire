@@ -15,9 +15,9 @@
   },
   "packageRules": [
     {
-      "description": "CI pins the site image to every build it pushes, in deploy/kubernetes/kustomization.yaml",
+      "description": "CI pins the site and MCP images to every build it pushes, in deploy/kubernetes/kustomization.yaml",
       "matchDatasources": ["docker"],
-      "matchPackageNames": ["ghcr.io/fmauneko/nyxwire"],
+      "matchPackageNames": ["ghcr.io/fmauneko/nyxwire", "ghcr.io/fmauneko/nyxwire-mcp"],
       "enabled": false
     }
   ]

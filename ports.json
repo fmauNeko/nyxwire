@@ -37,10 +37,6 @@
       "status": "skipped",
       "reason": "Not applicable: a private image registry."
     },
-    "ffce15ecf591bf1c341fa658bbf3731adfeb854b": {
-      "status": "pending",
-      "reason": "Let the Renovate rule for CI-pinned images cover ghcr.io/fmauneko/nyxwire-mcp too."
-    },
     "453a236ab1afbffc46f17be6ca6a4c363448c67c": {
       "status": "deferred",
       "reason": "Optional: sign-in for self-hosted HTTP MCP servers."
