@@ -147,6 +147,20 @@ scripts/
   with-lock.mjs  the lock the build:* scripts take
 ```
 
+## Porting with Static Bloom
+
+Nyxwire and Static Bloom are sibling design systems with the same layout, and improvements go both ways. `pnpm ports` fetches Static Bloom's `main` into the `static-bloom` git remote, which needs read access to that private repository, then lists the Static Bloom commits to port here and the Nyxwire commits to port there, with the reason recorded for each one that waits:
+
+```sh
+pnpm ports           # what to port in both directions, and what waits
+pnpm ports --all     # with the ported and skipped commits
+git show <sha>       # a Static Bloom commit, once fetched
+```
+
+- A commit that ports Static Bloom work names each source commit in a trailer, which is all it needs: `git commit --trailer "Ported-from: fmauNeko/static-bloom@<sha>"`.
+- Every other decision about a Static Bloom commit goes in [`ports.json`](ports.json): `pnpm ports todo <sha> <note>`, `defer <sha> <reason>`, `skip <sha> <reason>`, or `ported <sha> <commit>` for a port made without a trailer. It records no Static Bloom commit subjects (`"subjects": false`), since this repository is public. Static Bloom's own `ports.json` holds its decisions about Nyxwire's commits.
+- Merges and bots' commits never show up, nor do commits that port work from the other side.
+
 ## Releasing
 
 Releases go through [Changesets](https://changesets.dev), and every `@nyxwire/*` package shares one version. Describe a change with `pnpm changeset`. On `main`, the release workflow ([`.github/workflows/release.yaml`](.github/workflows/release.yaml)) opens a "chore(release): version packages" pull request from the pending changesets, and merging it publishes the new version to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers): no npm token is stored, and every version carries provenance.
