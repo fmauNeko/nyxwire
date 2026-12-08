@@ -47,6 +47,25 @@ export async function renderWithProvider<C extends Component>(
   return render(Wrapper, mountOptions)
 }
 
+/** A `matchMedia` result for `useFlavor({ matchMedia })`; `set()` plays a change of the system appearance. */
+export class FakeMediaQuery {
+  matches: boolean
+  private readonly listeners = new Set<(event: { matches: boolean }) => void>()
+  constructor(matches: boolean) {
+    this.matches = matches
+  }
+  addEventListener(_type: 'change', listener: (event: { matches: boolean }) => void): void {
+    this.listeners.add(listener)
+  }
+  removeEventListener(_type: 'change', listener: (event: { matches: boolean }) => void): void {
+    this.listeners.delete(listener)
+  }
+  set(matches: boolean): void {
+    this.matches = matches
+    for (const listener of this.listeners) listener({ matches })
+  }
+}
+
 export interface AxeOptions {
   /** Rule ids to disable for this call only (e.g. `['color-contrast']`). */
   disableRules?: readonly string[]

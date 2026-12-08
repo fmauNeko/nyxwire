@@ -6,26 +6,9 @@ import {
   type UseFlavorOptions,
   type UseFlavorReturn,
 } from '../../src/foundations/useFlavor.js'
+import { FakeMediaQuery } from '../helpers.js'
 
 const STORAGE_KEY = 'nyxwire-flavor'
-
-class FakeMediaQuery {
-  matches: boolean
-  private readonly listeners = new Set<(event: { matches: boolean }) => void>()
-  constructor(matches: boolean) {
-    this.matches = matches
-  }
-  addEventListener(_type: 'change', listener: (event: { matches: boolean }) => void): void {
-    this.listeners.add(listener)
-  }
-  removeEventListener(_type: 'change', listener: (event: { matches: boolean }) => void): void {
-    this.listeners.delete(listener)
-  }
-  set(matches: boolean): void {
-    this.matches = matches
-    for (const listener of this.listeners) listener({ matches })
-  }
-}
 
 async function mountFlavor(options: UseFlavorOptions = {}) {
   let api: UseFlavorReturn | undefined

@@ -16,7 +16,7 @@ import FlavorSelectDemo from '../../../components/demos/FlavorSelectDemo.vue'
   <FlavorSelectDemo client:load />
 </Demo>
 
-This is `NwFlavorSelect` driven by `useFlavor()`, hydrated as an Astro island. Change it and the header picker follows, because both talk to the same page runtime.
+This is `NwFlavorSelect` on its own, hydrated as an Astro island: it sets the flavor through `useFlavor()`, and Auto follows your system's appearance. Change it and the header picker follows, because both talk to the same page runtime.
 
 ## Conventions
 
@@ -63,14 +63,12 @@ This is `NwFlavorSelect` driven by `useFlavor()`, hydrated as an Astro island. C
 
    ```vue title="src/App.vue"
    <script setup lang="ts">
-   import { NwButton, NwFlavorSelect, NwProvider, useFlavor } from '@nyxwire/vue'
-
-   const { resolvedFlavor, setFlavor } = useFlavor()
+   import { NwButton, NwFlavorSelect, NwProvider } from '@nyxwire/vue'
    </script>
 
    <template>
      <NwProvider>
-       <NwFlavorSelect :model-value="resolvedFlavor" @update:model-value="setFlavor" />
+       <NwFlavorSelect />
        <NwButton cut>Deploy</NwButton>
      </NwProvider>
    </template>
@@ -132,13 +130,15 @@ createApp(App).use(NyxwirePlugin).mount('#app')
 
 `useFlavor()` reads and sets the flavor: it returns `flavor` (the preference, `auto` included), `resolvedFlavor`, `isDark`, `flavors` and `setFlavor()`. It shares the `nyxwire-flavor` storage key and the `nyxwire:flavor` event with every other package; [Flavors & theming](/foundations/flavors/#vue-useflavor) covers the composable and its options.
 
-`NwFlavorSelect` is its picker: a labelled native `<select>` listing `abyss`, `nocturne`, `twilight` and `lumen`. Bind it with `v-model`; without a model it shows the provider's flavor, then `nocturne`.
+`NwFlavorSelect` is its picker: a labelled native `<select>`. On its own, it is the page's flavor control: it lists Auto, then `abyss`, `nocturne`, `twilight` and `lumen`, and sets the preference through `useFlavor()`. Auto stores `auto` and follows the system's light or dark appearance as it changes, and the select shows a flavor chosen elsewhere, such as in the header of this site.
 
-| `NwFlavorSelect` prop | Default    | Effect                                     |
-| --------------------- | ---------- | ------------------------------------------ |
-| `v-model`             | unset      | Selected flavor; emits `update:modelValue` |
-| `label`               | `'Flavor'` | Visible label, tied to the select by id    |
-| `disabled`            | `false`    | Disables the select                        |
+With `v-model` or an `@update:model-value` listener, or inside a provider that scopes a flavor, it edits that flavor instead, like the preview panel in [Vue islands](/astro/vue-islands/#flavors): it lists the four flavors, shows the model, then the provider's flavor, then `nocturne`, and leaves the page alone.
+
+| `NwFlavorSelect` prop | Default    | Effect                                                                     |
+| --------------------- | ---------- | -------------------------------------------------------------------------- |
+| `v-model`             | unset      | Flavor to edit; emits `update:modelValue` with a flavor name, never `auto` |
+| `label`               | `'Flavor'` | Visible label, tied to the select by id                                    |
+| `disabled`            | `false`    | Disables the select                                                        |
 
 The package also exports `cn` and `tv`, configured with the Nyxwire merge rules: see [Class merging](/tailwind/merging/#in-vue).
 
