@@ -3,7 +3,6 @@
   "extends": [
     "config:best-practices",
     "config:js-lib",
-    ":rebaseStalePrs",
     ":semanticCommits",
     ":semanticCommitScope(deps)",
     ":automergeMinor",

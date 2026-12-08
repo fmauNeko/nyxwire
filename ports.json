@@ -45,10 +45,6 @@
       "status": "skipped",
       "reason": "Not applicable: a private deployment's sign-in."
     },
-    "7514a54dd86bb5270e99c138ef575323ca2a0cb9": {
-      "status": "pending",
-      "reason": "Drop :rebaseStalePrs from the Renovate config."
-    },
     "ff33f17824b48f12fb9c78c25cb8d1a841f02e4b": {
       "status": "skipped",
       "reason": "Not applicable: self-hosted runners for a private repository."
