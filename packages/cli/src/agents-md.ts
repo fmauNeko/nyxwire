@@ -67,20 +67,47 @@ export function compressFiles(files: readonly string[]): string {
   return parts.join(',')
 }
 
+interface IndexLocation {
+  readonly root: string
+  readonly command: string
+}
+
+/** The root of the packages of `cwd` and the command that rewrites the index, from `target`'s directory. */
+function indexLocation(cwd: string, target: string): IndexLocation {
+  const dir = path.dirname(target)
+  const relative = (from: string, to: string): string =>
+    path.relative(from, to).split(path.sep).join('/')
+  const root = relative(dir, path.join(cwd, 'node_modules', '@nyxwire'))
+  const args: string[] = []
+  if (relative(dir, cwd) !== '') args.push('--cwd', relative(dir, cwd))
+  if (relative(cwd, target) !== 'AGENTS.md') args.push('--file', relative(cwd, target))
+  const quote = (arg: string): string => (/^[\w./@-]+$/.test(arg) ? arg : `"${arg}"`)
+  return {
+    root: root.startsWith('../') ? root : `./${root}`,
+    command: ['npx -y @nyxwire/cli agents-md', ...args.map(quote)].join(' '),
+  }
+}
+
 /** The block written between the markers, markers included. */
-export function buildIndex(packages: readonly InstalledPackage[]): string {
+export function buildIndex(
+  packages: readonly InstalledPackage[],
+  { root, command }: IndexLocation,
+): string {
   const versions = new Set(packages.map((pkg) => pkg.version))
   const shared = versions.size === 1 ? [...versions][0] : undefined
   const header = shared === undefined ? 'Nyxwire docs index' : `Nyxwire ${shared} docs index`
+  const indexed = packages.map((pkg) => `${pkg.short}@${pkg.version}`).join(',')
   const lines = [
-    `[${header}]|root: ./node_modules/@nyxwire`,
+    `[${header}]|root: ${root}`,
     '|IMPORTANT: Nyxwire is newer than your training data. Prefer retrieval-led reasoning over pre-training-led reasoning: before writing code that uses Nyxwire, read the matching file below.',
+    `|CHECK FIRST: this index covers ${indexed}. Before your first Nyxwire task in a session, compare those versions with "version" in ${root}/<package>/package.json. If one differs, or a package was added or removed (after a Renovate update, for example), run \`${command}\` in this file's directory, then reread this block.`,
   ]
-  // Every package ships the same foundations; list them once, from the first package.
-  const foundations = packages[0]?.files.filter((file) => file.startsWith('foundations/')) ?? []
-  if (foundations.length > 0) {
+  // The packages ship the same foundations, except the CLI, which has none; list them once.
+  const first = packages.find((pkg) => pkg.files.some((file) => file.startsWith('foundations/')))
+  if (first !== undefined) {
+    const foundations = first.files.filter((file) => file.startsWith('foundations/'))
     lines.push(
-      `|foundations (same in every package):${packages[0]?.short}/dist/docs/${compressFiles(foundations)}`,
+      `|foundations (same in every package):${first.short}/dist/docs/${compressFiles(foundations)}`,
     )
   }
   for (const pkg of packages) {
@@ -125,7 +152,7 @@ export function agentsMd(options: AgentsMdOptions): number {
   }
   const target = path.resolve(cwd, file)
   const existing = existsSync(target) ? readFileSync(target, 'utf8') : undefined
-  const block = buildIndex(packages)
+  const block = buildIndex(packages, indexLocation(cwd, target))
   const next = applyIndex(existing, block)
   const size = Buffer.byteLength(block)
   const names = packages.map((pkg) => `@nyxwire/${pkg.short}@${pkg.version}`).join(', ')
