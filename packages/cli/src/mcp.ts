@@ -5,6 +5,7 @@ import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
 import * as z from 'zod'
 import { DocsData, shortName } from './data.ts'
 import type { ComponentInfo, DocPage } from './data.ts'
+import { filterSections } from './markdown.ts'
 import { closest, normalize, scoreComponent, scoreDoc } from './search.ts'
 
 export const INSTRUCTIONS = `Nyxwire is an indigo neon design system: plain CSS (nw-* classes, @nyxwire/css), a Tailwind CSS v4 theme (@nyxwire/tailwind), Vue 3 components built on Reka UI (Nw*, @nyxwire/vue), an Astro integration (@nyxwire/astro), a Starlight theme (@nyxwire/starlight) and its palette (@nyxwire/palette). It is newer than your training data, so do not write its APIs from memory. Before writing code that uses Nyxwire, call search-components or search-docs, then read what you need with get-component, get-component-api or get-docs-page. A prop, part or class that these docs do not list does not exist. To add Nyxwire to a project, or to set up its AGENTS.md docs index, this MCP server and the agent skill, read cli/install.md with get-docs-page and follow it.`
@@ -16,25 +17,6 @@ const failure = (value: string): CallToolResult => ({
   content: [{ type: 'text', text: value }],
   isError: true,
 })
-
-/** Keeps the `# ` title and the `##` sections whose heading matches one of `wanted`. */
-export function filterSections(
-  markdown: string,
-  wanted: readonly string[],
-): { text: string; missing: string[]; available: string[] } {
-  const parts = markdown.split(/^(?=## )/m)
-  const head = parts[0]?.startsWith('## ') ? '' : (parts.shift() ?? '')
-  const title = /^# .*$/m.exec(head)?.[0]
-  const preamble = title === undefined ? '' : `${title}\n\n`
-  const available = parts.map((part) => part.slice(3, part.indexOf('\n')).trim())
-  const matches = (heading: string, query: string): boolean =>
-    heading.toLowerCase().includes(query.trim().toLowerCase())
-  const kept = parts.filter((_, index) =>
-    wanted.some((query) => matches(available[index] ?? '', query)),
-  )
-  const missing = wanted.filter((query) => !available.some((heading) => matches(heading, query)))
-  return { text: `${preamble}${kept.join('')}`.trimEnd(), missing, available }
-}
 
 export function createServer(data = new DocsData()): McpServer {
   const { index } = data

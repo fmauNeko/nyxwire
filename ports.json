@@ -33,10 +33,6 @@
       "status": "ported",
       "by": ["19e3edba6574c8160f17571cf07c6aa40726ef94"]
     },
-    "84963dd7aa6f4611ad2983a746a3a3ada6b77d46": {
-      "status": "pending",
-      "reason": "Make MCP section filtering and the bundled headings ignore ## lines inside fenced code."
-    },
     "3ecb2439984e00c56c2ed354cbd30c20afdab4a0": {
       "status": "skipped",
       "reason": "Not applicable: a private image registry."

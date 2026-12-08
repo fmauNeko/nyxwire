@@ -3,6 +3,7 @@
    the MCP server reads. */
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { headingsOf } from '../src/markdown.ts'
 
 const PACKAGES = ['palette', 'css', 'tailwind', 'vue', 'astro', 'starlight', 'cli'] as const
 
@@ -29,19 +30,6 @@ const cli = JSON.parse(readFileSync(path.join(cliDir, 'package.json'), 'utf8')) 
 rmSync(outDir, { recursive: true, force: true })
 mkdirSync(outDir, { recursive: true })
 
-const headingsOf = (markdown: string): string[] => {
-  const headings: string[] = []
-  let inFence = false
-  for (const line of markdown.split('\n')) {
-    if (/^\s*(```|~~~)/.test(line)) inFence = !inFence
-    else if (!inFence) {
-      const match = /^#{2,3}\s+(.+?)\s*$/.exec(line)
-      if (match?.[1] !== undefined) headings.push(match[1])
-    }
-  }
-  return headings
-}
-
 const packages = []
 const components = []
 const docs = []
@@ -61,7 +49,8 @@ for (const short of PACKAGES) {
     components.push({ ...component, package: short })
   for (const file of manifest.files) {
     const markdown = readFileSync(path.join(docsDir, file.path), 'utf8')
-    docs.push({ package: short, ...file, headings: headingsOf(markdown) })
+    const headings = headingsOf(markdown.split('\n')).filter((heading) => heading.level > 1)
+    docs.push({ package: short, ...file, headings: headings.map((heading) => heading.text) })
   }
 }
 writeFileSync(
