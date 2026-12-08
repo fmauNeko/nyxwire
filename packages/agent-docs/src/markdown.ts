@@ -201,8 +201,13 @@ export function firstSentence(markdown: string): string {
   return ''
 }
 
-/** Site route of a docs page id: 'vue/index' -> '/vue/', 'foundations/palette' -> '/foundations/palette/'. */
+/** Site URL of a docs page id ('vue/index' -> '/vue/', 'foundations/palette' -> '/foundations/palette/') or of a file ('llms.txt'). */
 export function routeUrl(route: string, anchor = ''): string {
-  const pathname = route === 'index' ? '/' : `/${route.replace(/\/?index$/, '')}/`
+  const pathname =
+    route === 'index'
+      ? '/'
+      : /\.\w+$/.test(route)
+        ? `/${route}`
+        : `/${route.replace(/\/?index$/, '')}/`
   return `${SITE_URL}${pathname}${anchor === '' ? '' : `#${anchor}`}`
 }

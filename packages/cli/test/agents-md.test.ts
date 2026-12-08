@@ -191,16 +191,11 @@ describe('nyxwire agents-md', () => {
         JSON.stringify({ name: pkg.name, version: pkg.version }),
       )
     }
-    // The CLI itself ships no dist/docs and is skipped.
-    mkdirSync(path.join(project, 'node_modules/@nyxwire/cli'), { recursive: true })
-    writeFileSync(
-      path.join(project, 'node_modules/@nyxwire/cli/package.json'),
-      '{"version":"0.1.0"}',
-    )
     expect(run()).toBe(0)
     const block = agents()
     expect(Buffer.byteLength(block)).toBeLessThan(4096)
     expect(block).toContain('|vue/dist/docs:{composables.md,index.md,components/{accordion,')
+    expect(block).toContain('|cli/dist/docs:{index.md,install.md,mcp.md}')
     expect(block.match(/foundations\//g)).toHaveLength(1)
   })
 })

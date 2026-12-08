@@ -9,7 +9,7 @@ import { headingsOf, stripCode } from '../src/markdown.ts'
 import { collectVueExports } from '../src/vue-api.ts'
 
 const packagesDir = path.resolve(import.meta.dirname, '../..')
-const PACKAGES = ['palette', 'css', 'tailwind', 'vue', 'astro', 'starlight']
+const PACKAGES = ['palette', 'css', 'tailwind', 'vue', 'astro', 'starlight', 'cli']
 
 function docsDir(name: string): string {
   const dir = path.join(packagesDir, name, 'dist/docs')
@@ -41,7 +41,9 @@ describe.each(PACKAGES)('@nyxwire/%s dist/docs', (name) => {
     expect(manifest.name).toBe(`@nyxwire/${name}`)
     expect(manifest.files.map((file) => file.path)).toEqual(markdown)
     expect(markdown).toContain('index.md')
-    expect(markdown.filter((file) => file.startsWith('foundations/'))).toHaveLength(8)
+    expect(markdown.filter((file) => file.startsWith('foundations/'))).toHaveLength(
+      name === 'cli' ? 0 : 8,
+    )
     for (const file of manifest.files) expect(file.description, file.path).not.toBe('')
     const index = readFileSync(path.join(dir, 'index.md'), 'utf8')
     expect(index.startsWith(`# @nyxwire/${name} ${manifest.version}\n`)).toBe(true)
