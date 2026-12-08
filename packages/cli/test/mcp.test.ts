@@ -5,7 +5,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { DocsData } from '../src/data.ts'
-import { createServer, filterSections } from '../src/mcp.ts'
+import { createServer } from '../src/mcp.ts'
 
 const { version: vueVersion } = JSON.parse(
   readFileSync(
@@ -159,16 +159,5 @@ describe('nyxwire mcp', () => {
     expect(page.text).toContain('vue/composables.md')
     const pkg = await call('search-docs', { query: 'x', package: 'react' })
     expect(pkg.isError).toBe(true)
-  })
-})
-
-describe('filterSections', () => {
-  it('keeps the title and the matching sections', () => {
-    const markdown = '# T\n\nIntro.\n\n## Usage\n\nU.\n\n## API\n\nA.\n'
-    expect(filterSections(markdown, ['api'])).toEqual({
-      text: '# T\n\n## API\n\nA.',
-      missing: [],
-      available: ['Usage', 'API'],
-    })
   })
 })

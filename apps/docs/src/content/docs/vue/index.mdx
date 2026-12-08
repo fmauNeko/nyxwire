@@ -16,7 +16,7 @@ import FlavorSelectDemo from '../../../components/demos/FlavorSelectDemo.vue'
   <FlavorSelectDemo client:load />
 </Demo>
 
-This is `NwFlavorSelect` driven by `useFlavor()`, hydrated as an Astro island. Change it and the header picker follows, because both talk to the same page runtime.
+This is `NwFlavorSelect` on its own, hydrated as an Astro island: it sets the flavor through `useFlavor()`, and Auto follows your system's appearance. Change it and the header picker follows, because both talk to the same page runtime.
 
 ## Conventions
 
@@ -63,14 +63,12 @@ This is `NwFlavorSelect` driven by `useFlavor()`, hydrated as an Astro island. C
 
    ```vue title="src/App.vue"
    <script setup lang="ts">
-   import { NwButton, NwFlavorSelect, NwProvider, useFlavor } from '@nyxwire/vue'
-
-   const { resolvedFlavor, setFlavor } = useFlavor()
+   import { NwButton, NwFlavorSelect, NwProvider } from '@nyxwire/vue'
    </script>
 
    <template>
      <NwProvider>
-       <NwFlavorSelect :model-value="resolvedFlavor" @update:model-value="setFlavor" />
+       <NwFlavorSelect />
        <NwButton cut>Deploy</NwButton>
      </NwProvider>
    </template>
@@ -86,16 +84,22 @@ This is `NwFlavorSelect` driven by `useFlavor()`, hydrated as an Astro island. C
 
 `NwProvider` wraps Reka's `ConfigProvider`, `TooltipProvider` and `ToastProvider`, and renders one `div` that carries the scope. Put one at the root of every Vue app, and one in every Astro island, since each island is its own app.
 
-| Prop             | Default   | Effect                                                                        |
-| ---------------- | --------- | ----------------------------------------------------------------------------- |
-| `v-model:flavor` | inherited | Scopes a flavor to the subtree with `data-flavor` on the provider's wrapper   |
-| `v-model:accent` | inherited | Scopes an accent to the subtree with `data-accent` (`indigo`, `volt`, `ice`…) |
-| `dir`            | `'ltr'`   | Reading direction for every Reka primitive, also set as `dir` on the wrapper  |
-| `locale`         | `'en'`    | Locale for every Reka primitive, dates included, also set as `lang`           |
-| `tooltipDelay`   | `300`     | Tooltip open delay in ms                                                      |
-| `toastDuration`  | `5000`    | How long a toast stays visible, in ms                                         |
+| Prop                  | Default          | Effect                                                                        |
+| --------------------- | ---------------- | ----------------------------------------------------------------------------- |
+| `v-model:flavor`      | inherited        | Scopes a flavor to the subtree with `data-flavor` on the provider's wrapper   |
+| `v-model:accent`      | inherited        | Scopes an accent to the subtree with `data-accent` (`indigo`, `volt`, `ice`…) |
+| `dir`                 | `'ltr'`          | Reading direction for every Reka primitive, also set as `dir` on the wrapper  |
+| `locale`              | `'en'`           | Locale for every Reka primitive, dates included, also set as `lang`           |
+| `teleportTo`          | inherited        | Where the overlays inside render: a selector or an element, else `body`       |
+| `tooltipDelay`        | `300`            | Tooltip open delay in ms                                                      |
+| `tooltipSkipDelay`    | `300`            | How long after a tooltip closes another one opens without the delay, in ms    |
+| `toastDuration`       | `5000`           | How long a toast stays visible, in ms                                         |
+| `toastLabel`          | `'Notification'` | Words screen readers announce before each toast                               |
+| `toastSwipeDirection` | `'right'`        | Swipe that dismisses a toast: `up`, `down`, `left` or `right`                 |
 
-A provider without `flavor` or `accent` inherits the nearest outer provider, or the flavor set on the document. Overlays read the nearest provider even when their content teleports out of the subtree, so a dialog opened from a `twilight` panel is `twilight` too. Other attributes (`class`, `id`, `data-*`) land on the wrapper. The provider also hands Vue's `useId` to Reka, so generated ids match between the server render and hydration, and it owns the toast queue that `useToast()` and `NwToaster` share.
+A provider without `flavor` or `accent` inherits the nearest outer provider, or the flavor set on the document. Overlays read the nearest provider even when their content teleports out of the subtree, so a dialog opened from a `twilight` panel is `twilight` too.
+
+Overlays (dialogs, sheets, drawers, popovers, tooltips, menus, hover cards, toasts and the pickers' lists) render in `<body>`. `teleportTo` renders every overlay inside the provider at another place, for example inside a page section themed with its own `data-flavor`, whose colors they then take. A nested provider inherits the target, and a component's own portal target, such as `portalProps.to` on `NwSelectContent`, still wins. Other attributes (`class`, `id`, `data-*`) land on the wrapper. The provider also hands Vue's `useId` to Reka, so generated ids match between the server render and hydration, and it owns the toast queue that `useToast()` and `NwToaster` share.
 
 ```vue
 <NwProvider flavor="lumen" accent="volt" class="rounded-lg p-6">
@@ -132,13 +136,15 @@ createApp(App).use(NyxwirePlugin).mount('#app')
 
 `useFlavor()` reads and sets the flavor: it returns `flavor` (the preference, `auto` included), `resolvedFlavor`, `isDark`, `flavors` and `setFlavor()`. It shares the `nyxwire-flavor` storage key and the `nyxwire:flavor` event with every other package; [Flavors & theming](/foundations/flavors/#vue-useflavor) covers the composable and its options.
 
-`NwFlavorSelect` is its picker: a labelled native `<select>` listing `abyss`, `nocturne`, `twilight` and `lumen`. Bind it with `v-model`; without a model it shows the provider's flavor, then `nocturne`.
+`NwFlavorSelect` is its picker: a labelled native `<select>`. On its own, it is the page's flavor control: it lists Auto, then `abyss`, `nocturne`, `twilight` and `lumen`, and sets the preference through `useFlavor()`. Auto stores `auto` and follows the system's light or dark appearance as it changes, and the select shows a flavor chosen elsewhere, such as in the header of this site.
 
-| `NwFlavorSelect` prop | Default    | Effect                                     |
-| --------------------- | ---------- | ------------------------------------------ |
-| `v-model`             | unset      | Selected flavor; emits `update:modelValue` |
-| `label`               | `'Flavor'` | Visible label, tied to the select by id    |
-| `disabled`            | `false`    | Disables the select                        |
+With `v-model` or an `@update:model-value` listener, or inside a provider that scopes a flavor, it edits that flavor instead, like the preview panel in [Vue islands](/astro/vue-islands/#flavors): it lists the four flavors, shows the model, then the provider's flavor, then `nocturne`, and leaves the page alone.
+
+| `NwFlavorSelect` prop | Default    | Effect                                                                     |
+| --------------------- | ---------- | -------------------------------------------------------------------------- |
+| `v-model`             | unset      | Flavor to edit; emits `update:modelValue` with a flavor name, never `auto` |
+| `label`               | `'Flavor'` | Visible label, tied to the select by id                                    |
+| `disabled`            | `false`    | Disables the select                                                        |
 
 The package also exports `cn` and `tv`, configured with the Nyxwire merge rules: see [Class merging](/tailwind/merging/#in-vue).
 

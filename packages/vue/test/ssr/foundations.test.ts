@@ -43,6 +43,15 @@ test('NwProvider + NwFlavorSelect render to a string on the server', async () =>
   expect(html).toContain('<select')
 })
 
+test('an NwFlavorSelect outside a flavor scope offers Auto on the server', async () => {
+  const app = createSSRApp(
+    defineComponent({ render: () => h(NwProvider, null, () => h(NwFlavorSelect)) }),
+  )
+  const html = await renderToString(app)
+  expect(html.match(/<option\b/g)).toHaveLength(5)
+  expect(html).toMatch(/<option value="auto"[^>]*>Auto<\/option>/)
+})
+
 test('ids are deterministic across renders and distinct within one render', async () => {
   const first = await renderToString(createPage())
   const second = await renderToString(createPage())

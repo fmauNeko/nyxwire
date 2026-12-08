@@ -17,14 +17,6 @@
       "status": "deferred",
       "reason": "Optional: a cache directory per concurrent Vue browser test run."
     },
-    "d955919c4853b0ba454ed38cf908a024bb66e206": {
-      "status": "pending",
-      "reason": "Let NwProvider set the portal target of every overlay inside it (Reka's teleportTo)."
-    },
-    "fab5757fb7830beb403c70bc78aceaaa7f24a29a": {
-      "status": "pending",
-      "reason": "Offer Auto in NwFlavorSelect, following the system through FlavorPreference."
-    },
     "390ef335ce5dc54f786eb5953a5d1b30cb39bafb": {
       "status": "deferred",
       "reason": "Optional: one tsconfig per Vue family, for faster local type checks."
@@ -41,17 +33,9 @@
       "status": "ported",
       "by": ["19e3edba6574c8160f17571cf07c6aa40726ef94"]
     },
-    "84963dd7aa6f4611ad2983a746a3a3ada6b77d46": {
-      "status": "pending",
-      "reason": "Make MCP section filtering and the bundled headings ignore ## lines inside fenced code."
-    },
     "3ecb2439984e00c56c2ed354cbd30c20afdab4a0": {
       "status": "skipped",
       "reason": "Not applicable: a private image registry."
-    },
-    "ffce15ecf591bf1c341fa658bbf3731adfeb854b": {
-      "status": "pending",
-      "reason": "Let the Renovate rule for CI-pinned images cover ghcr.io/fmauneko/nyxwire-mcp too."
     },
     "453a236ab1afbffc46f17be6ca6a4c363448c67c": {
       "status": "deferred",
@@ -60,10 +44,6 @@
     "81b4b89df6240a1927ff1479780a15d97c133b54": {
       "status": "skipped",
       "reason": "Not applicable: a private deployment's sign-in."
-    },
-    "7514a54dd86bb5270e99c138ef575323ca2a0cb9": {
-      "status": "pending",
-      "reason": "Drop :rebaseStalePrs from the Renovate config."
     },
     "ff33f17824b48f12fb9c78c25cb8d1a841f02e4b": {
       "status": "skipped",

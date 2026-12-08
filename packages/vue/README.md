@@ -75,16 +75,20 @@ const zone = ref('north')
 
 `NwProvider` sets up Reka's configuration (SSR-safe ids, direction, locale), the tooltip provider and the toast provider:
 
-| Prop             | Default   | Effect                                       |
-| ---------------- | --------- | -------------------------------------------- |
-| `v-model:flavor` | inherited | Flavor scoped to the subtree (`data-flavor`) |
-| `v-model:accent` | inherited | Accent scoped to the subtree (`data-accent`) |
-| `dir`            | `'ltr'`   | Reading direction for every primitive        |
-| `locale`         | `'en'`    | Locale for every primitive, dates included   |
-| `tooltipDelay`   | `300`     | Tooltip open delay in ms                     |
-| `toastDuration`  | `5000`    | Toast visible duration in ms                 |
+| Prop                  | Default          | Effect                                                                |
+| --------------------- | ---------------- | --------------------------------------------------------------------- |
+| `v-model:flavor`      | inherited        | Flavor scoped to the subtree (`data-flavor`)                          |
+| `v-model:accent`      | inherited        | Accent scoped to the subtree (`data-accent`)                          |
+| `dir`                 | `'ltr'`          | Reading direction for every primitive                                 |
+| `locale`              | `'en'`           | Locale for every primitive, dates included                            |
+| `teleportTo`          | inherited        | Where the overlays inside render (selector or element), else `body`   |
+| `tooltipDelay`        | `300`            | Tooltip open delay in ms                                              |
+| `tooltipSkipDelay`    | `300`            | Time after a tooltip closes during which another opens at once, in ms |
+| `toastDuration`       | `5000`           | Toast visible duration in ms                                          |
+| `toastLabel`          | `'Notification'` | Words screen readers announce before each toast                       |
+| `toastSwipeDirection` | `'right'`        | Swipe that dismisses a toast                                          |
 
-A provider without `flavor` or `accent` inherits the nearest outer provider, or the flavor set on the document. Overlays read the nearest provider even when their content teleports out of the subtree. Every component takes a `class` prop merged with tailwind-merge, so your utilities override the defaults cleanly. `cn()` and `tv()` (tailwind-variants preconfigured with the Nyxwire merge rules) are exported for your own components.
+A provider without `flavor` or `accent` inherits the nearest outer provider, or the flavor set on the document. Overlays read the nearest provider even when their content teleports out of the subtree; `teleportTo` renders them somewhere other than `<body>`, such as inside a section themed with its own `data-flavor`. Nested providers inherit it, and a component's own portal target wins. Every component takes a `class` prop merged with tailwind-merge, so your utilities override the defaults cleanly. `cn()` and `tv()` (tailwind-variants preconfigured with the Nyxwire merge rules) are exported for your own components.
 
 ## Components
 
@@ -103,7 +107,7 @@ Compound components export their parts under the same prefix and follow Reka's a
 
 ## Flavors and accents
 
-`NwFlavorSelect` is a labeled select listing the four flavors. `useFlavor()` gives you the same state: `flavor` (the preference, `auto` included), `resolvedFlavor`, `isDark`, `flavors` and `setFlavor()`. It sets `data-flavor`, `data-theme` and `color-scheme` on `<html>`, follows the system preference while on `auto`, and persists the choice under the `nyxwire-flavor` storage key, broadcasting every change as a `nyxwire:flavor` event. On a page that runs the Astro or Starlight flavor runtime (`window.nyxwire`), it delegates to that runtime and stays in sync with the page's own flavor select.
+`NwFlavorSelect` is a labeled select. On its own it sets the page flavor through `useFlavor()` and offers Auto, which follows the system appearance; with `v-model`, or inside a provider that scopes a flavor, it edits that flavor and lists the four flavors. `useFlavor()` gives you the same state: `flavor` (the preference, `auto` included), `resolvedFlavor`, `isDark`, `flavors` and `setFlavor()`. It sets `data-flavor`, `data-theme` and `color-scheme` on `<html>`, follows the system preference while on `auto`, and persists the choice under the `nyxwire-flavor` storage key, broadcasting every change as a `nyxwire:flavor` event. On a page that runs the Astro or Starlight flavor runtime (`window.nyxwire`), it delegates to that runtime and stays in sync with the page's own flavor select.
 
 The flavors are `abyss` (darkest), `nocturne` (the default), `twilight` and `lumen` (light). `NwProvider` scopes a flavor (and an accent) to a subtree with `v-model:flavor` and `v-model:accent`, and any element can also scope one inline with `data-flavor="twilight"` or `data-accent="volt"`; nested scopes re-resolve, so a panel can preview a flavor without touching the rest of the page. The twelve accents are `indigo`, `iris`, `flux`, `synth`, `alarm`, `flare`, `volt`, `matrix`, `circuit`, `ice`, `arc` and `steel`.
 
