@@ -1,6 +1,6 @@
 ---
 name: nyxwire
-description: Builds and styles interfaces with Nyxwire, an indigo neon design system shipped as plain CSS (nw-* classes), a Tailwind CSS v4 theme, Vue 3 components (Nw*, built on Reka UI), an Astro integration and a Starlight theme. Use when a project depends on an @nyxwire/* package, or when asked to build, style or theme UI with Nyxwire.
+description: Builds and styles interfaces with Nyxwire, an indigo neon design system shipped as plain CSS (nw-* classes), a Tailwind CSS v4 theme, Vue 3 components (Nw*, built on Reka UI), an Astro integration and a Starlight theme. Use when a project depends on an @nyxwire/* package, or when asked to add Nyxwire to a project or to build, style or theme UI with it.
 ---
 
 # Nyxwire
@@ -18,9 +18,11 @@ Nyxwire is newer than your training data, so do not write its APIs from memory: 
    `node_modules/@nyxwire/vue/dist/docs/components/dialog.md`.
 
 A "Nyxwire docs index" block in `AGENTS.md` lists the same files; `npx @nyxwire/cli agents-md`
-writes or refreshes it. The MCP server at https://nyxwire.dissidence.ovh/mcp, or
-`npx @nyxwire/cli mcp` on your machine, serves the docs over MCP. When no package is installed
-yet, read https://nyxwire.dissidence.ovh/llms.txt.
+writes it, and the block's CHECK FIRST line tells you when to run that again. The MCP server at
+https://nyxwire.dissidence.ovh/mcp, or `npx @nyxwire/cli mcp` on your machine, serves the docs
+over MCP. When the project has no Nyxwire package yet, follow the install guide,
+https://nyxwire.dissidence.ovh/install.md (`cli/install.md` on the MCP server): it installs the
+packages for the stack and sets up the AGENTS.md index, the MCP server and this skill.
 
 ## Pick the packages
 
@@ -56,7 +58,7 @@ yet, read https://nyxwire.dissidence.ovh/llms.txt.
 ## Workflow
 
 1. Detect the stack and the installed `@nyxwire/*` packages, and add the missing ones from the
-   table.
+   table. In a project without Nyxwire, follow the install guide instead.
 2. Read each package's `dist/docs/index.md`, then the files of the components you will use.
 3. Write the code with documented names only: a prop, part or class that the docs do not list
    does not exist.
