@@ -33,7 +33,7 @@
     "node": ">=20.11"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node scripts/bundle-data.ts",
+    "build": "tsc -p tsconfig.build.json && node ../agent-docs/src/run.ts && node scripts/bundle-data.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

@@ -339,6 +339,9 @@ importers:
       '@nyxwire/astro':
         specifier: workspace:*
         version: link:../../packages/astro
+      '@nyxwire/cli':
+        specifier: workspace:*
+        version: link:../../packages/cli
       '@nyxwire/css':
         specifier: workspace:*
         version: link:../../packages/css

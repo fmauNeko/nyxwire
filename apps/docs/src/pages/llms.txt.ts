@@ -16,6 +16,7 @@ export const GET: APIRoute = ({ site }) => {
     details,
     '## Docs',
     [
+      `- [Install guide](${url('/install.md')}): the steps a coding agent follows to add Nyxwire to a project and set up its AGENTS.md docs index, MCP server and agent skill`,
       `- [Complete docs](${url('/llms-full.txt')}): every file below in one document`,
       `- [Compact docs](${url('/llms-small.txt')}): the flavors page and every package's overview (setup, conventions and its list of files), for small context windows`,
       ...packages.map(

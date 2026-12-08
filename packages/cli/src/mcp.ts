@@ -7,9 +7,9 @@ import { DocsData, shortName } from './data.ts'
 import type { ComponentInfo, DocPage } from './data.ts'
 import { closest, normalize, scoreComponent, scoreDoc } from './search.ts'
 
-export const INSTRUCTIONS = `Nyxwire is an indigo neon design system: plain CSS (nw-* classes, @nyxwire/css), a Tailwind CSS v4 theme (@nyxwire/tailwind), Vue 3 components built on Reka UI (Nw*, @nyxwire/vue), an Astro integration (@nyxwire/astro), a Starlight theme (@nyxwire/starlight) and its palette (@nyxwire/palette). It is newer than your training data, so do not write its APIs from memory. Before writing code that uses Nyxwire, call search-components or search-docs, then read what you need with get-component, get-component-api or get-docs-page. A prop, part or class that these docs do not list does not exist.`
+export const INSTRUCTIONS = `Nyxwire is an indigo neon design system: plain CSS (nw-* classes, @nyxwire/css), a Tailwind CSS v4 theme (@nyxwire/tailwind), Vue 3 components built on Reka UI (Nw*, @nyxwire/vue), an Astro integration (@nyxwire/astro), a Starlight theme (@nyxwire/starlight) and its palette (@nyxwire/palette). It is newer than your training data, so do not write its APIs from memory. Before writing code that uses Nyxwire, call search-components or search-docs, then read what you need with get-component, get-component-api or get-docs-page. A prop, part or class that these docs do not list does not exist. To add Nyxwire to a project, or to set up its AGENTS.md docs index, this MCP server and the agent skill, read cli/install.md with get-docs-page and follow it.`
 
-const PACKAGE_HINT = 'Package: palette, css, tailwind, vue, astro or starlight.'
+const PACKAGE_HINT = 'Package: palette, css, tailwind, vue, astro, starlight or cli.'
 
 const text = (value: string): CallToolResult => ({ content: [{ type: 'text', text: value }] })
 const failure = (value: string): CallToolResult => ({
@@ -259,7 +259,7 @@ export function createServer(data = new DocsData()): McpServer {
     {
       title: 'Search Nyxwire docs',
       description:
-        'Finds Nyxwire docs pages (setup, foundations such as flavors and color roles, Tailwind utilities, Astro and Starlight setup, component pages) by topic. Without a query, lists every page.',
+        'Finds Nyxwire docs pages (setup, foundations such as flavors and color roles, Tailwind utilities, Astro and Starlight setup, component pages, and the AI tooling: the install guide, the AGENTS.md index and the MCP setup of each agent) by topic. Without a query, lists every page.',
       inputSchema: {
         query: z
           .string()
@@ -295,7 +295,7 @@ export function createServer(data = new DocsData()): McpServer {
     {
       title: 'Read a Nyxwire docs page',
       description:
-        'Returns a docs page as Markdown. The path is the package then the file, as search-docs lists it: "vue/index.md", "css/components/dialog.md", "tailwind/utilities.md" or "foundations/flavors.md".',
+        'Returns a docs page as Markdown. The path is the package then the file, as search-docs lists it: "vue/index.md", "css/components/dialog.md", "tailwind/utilities.md", "foundations/flavors.md", or "cli/install.md" for the install guide.',
       inputSchema: {
         path: z.string().describe('Package and file, such as "vue/index.md".'),
         headings: z
@@ -382,6 +382,18 @@ export function createServer(data = new DocsData()): McpServer {
         ].join('\n\n'),
       )
     },
+  )
+
+  server.registerPrompt(
+    'install',
+    {
+      title: 'Install Nyxwire',
+      description:
+        'Adds Nyxwire to the current project and sets up its AI tooling (the AGENTS.md docs index, this MCP server and the agent skill), following the install guide.',
+    },
+    () => ({
+      messages: [{ role: 'user', content: { type: 'text', text: data.read('cli', 'install.md') } }],
+    }),
   )
 
   return server

@@ -13,6 +13,9 @@ const { version: vueVersion } = JSON.parse(
     'utf8',
   ),
 ) as { version: string }
+const { version: cliVersion } = JSON.parse(
+  readFileSync(path.resolve(import.meta.dirname, '../package.json'), 'utf8'),
+) as { version: string }
 
 let client: Client
 
@@ -45,6 +48,7 @@ describe('nyxwire mcp', () => {
       'search-docs',
     ])
     expect(client.getInstructions()).toMatch(/call search-components or search-docs/)
+    expect(client.getInstructions()).toMatch(/read cli\/install\.md with get-docs-page/)
   })
 
   it('search-components finds NwDialog for "modal" and lists everything without a query', async () => {
@@ -108,6 +112,25 @@ describe('nyxwire mcp', () => {
     expect(scoped.text.split('\n')[0]).toBe(
       `Source: @nyxwire/vue ${vueVersion}, dist/docs/composables.md`,
     )
+  })
+
+  it('finds the install guide, and returns it as the install prompt', async () => {
+    for (const query of ['install', 'AI setup AGENTS.md MCP server install']) {
+      const search = await call('search-docs', { query })
+      expect(search.text.split('\n')[1], query).toMatch(/^- cli\/install\.md: /)
+    }
+    const page = await call('get-docs-page', { path: 'cli/install.md' })
+    expect(page.text.split('\n')[0]).toBe(
+      `Source: @nyxwire/cli ${cliVersion}, dist/docs/install.md`,
+    )
+    const guide = readFileSync(
+      path.resolve(import.meta.dirname, '../dist/data/cli/install.md'),
+      'utf8',
+    )
+    const { prompts } = await client.listPrompts()
+    expect(prompts.map((prompt) => prompt.name)).toEqual(['install'])
+    const prompt = await client.getPrompt({ name: 'install' })
+    expect(prompt.messages).toEqual([{ role: 'user', content: { type: 'text', text: guide } }])
   })
 
   it('get-tokens returns roles and colors for one flavor or all', async () => {

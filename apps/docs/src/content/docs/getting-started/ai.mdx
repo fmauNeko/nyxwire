@@ -1,6 +1,6 @@
 ---
 title: AI tools
-description: Give coding agents and chat assistants Nyxwire's version-matched docs through an AGENTS.md index, an agent skill, an MCP server or llms.txt.
+description: Have a coding agent set Nyxwire up with its install guide, and give agents and chat assistants Nyxwire's version-matched docs through an AGENTS.md index, an agent skill, an MCP server or llms.txt.
 sidebar:
   label: AI tools
   order: 3
@@ -8,28 +8,43 @@ sidebar:
 
 Nyxwire is newer than the training data of today's models, so an agent left to its memory invents props and class names. Every `@nyxwire/*` package therefore ships Markdown docs for its exact version in `dist/docs/`: an `index.md` with the setup and the conventions, then one file per component or topic, generated from this site and from the component types. The tools below point agents at those files.
 
-| Tool                               | Serves                                                          | Setup                                 |
-| ---------------------------------- | --------------------------------------------------------------- | ------------------------------------- |
-| [AGENTS.md index](#agentsmd-index) | coding agents in a project: Claude Code, Codex, Cursor, Copilot | one command, run again after upgrades |
-| [Agent skill](#agent-skill)        | agents that load skills, for setup and theming tasks            | one command                           |
-| [MCP server](#mcp-server)          | any MCP client, hosted or on your machine                       | one configuration entry               |
-| [llms.txt](#llmstxt)               | chat assistants and tools that read a URL                       | none                                  |
+| Tool                                             | Serves                                                          | Setup                                      |
+| ------------------------------------------------ | --------------------------------------------------------------- | ------------------------------------------ |
+| [Install guide](#set-up-a-project-with-an-agent) | a coding agent adding Nyxwire and the tools below to a project  | one prompt                                 |
+| [AGENTS.md index](#agentsmd-index)               | coding agents in a project: Claude Code, Codex, Cursor, Copilot | one command; agents refresh it on upgrades |
+| [Agent skill](#agent-skill)                      | agents that load skills, for setup and theming tasks            | one command                                |
+| [MCP server](#mcp-server)                        | any MCP client, hosted or on your machine                       | one configuration entry                    |
+| [llms.txt](#llmstxt)                             | chat assistants and tools that read a URL                       | none                                       |
+
+## Set up a project with an agent
+
+[`/install.md`](/install.md) is an install guide written for coding agents. Following it, an agent finds the project's package manager, workspace and stack, installs the matching packages where the UI lives and wires them in, then sets up the tools on this page: the AGENTS.md index, the MCP server for the agent in use and the agent skill. It works in a new project as well as in one that already runs. Give it to your agent:
+
+```text
+Follow https://nyxwire.dissidence.ovh/install.md to add Nyxwire to this project.
+```
+
+An agent already connected to the [MCP server](#mcp-server) finds the same guide with `search-docs` and reads it with `get-docs-page`, as `cli/install.md`. Clients that list MCP prompts also offer it as the `install` prompt, which Claude Code shows as `/mcp__nyxwire__install`.
 
 ## AGENTS.md index
 
-Start here. In Vercel's evaluations on Next.js, a compact docs index in `AGENTS.md` reached a 100% pass rate where skills peaked at 79% ([AGENTS.md outperforms skills](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)): the index is in every prompt, so the agent never has to decide to look the docs up.
+Set this one up first. In Vercel's evaluations on Next.js, a compact docs index in `AGENTS.md` reached a 100% pass rate where skills peaked at 79% ([AGENTS.md outperforms skills](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)): the index is in every prompt, so the agent never has to decide to look the docs up.
 
 ```sh
 npx @nyxwire/cli agents-md
 ```
 
-The command finds the `@nyxwire/*` packages installed in the project and writes an index of their docs between two markers in `AGENTS.md`. It creates the file when needed and leaves the rest of it untouched. Run it again after upgrading Nyxwire.
+The command finds the `@nyxwire/*` packages installed in the project and writes an index of their docs between two markers in `AGENTS.md`. It creates the file when needed and leaves the rest of it untouched.
 
-| Option          | Effect                                      |
-| --------------- | ------------------------------------------- |
-| `--file <name>` | Writes to another file, such as `CLAUDE.md` |
-| `--cwd <dir>`   | Indexes the project in another directory    |
-| `--dry-run`     | Prints the block without writing it         |
+The block lists the versions it indexes and tells agents to compare them with the installed packages before their first Nyxwire task of a session. After an upgrade, by Renovate for example, the first agent that works in the project runs the command again, so the index never points at the docs of the previous version. With `@nyxwire/cli` among the project's dev dependencies, that command runs offline, at the version of the other packages.
+
+| Option          | Effect                                                           |
+| --------------- | ---------------------------------------------------------------- |
+| `--file <name>` | Writes to another file, relative to `--cwd`, such as `CLAUDE.md` |
+| `--cwd <dir>`   | Indexes the packages installed in another directory              |
+| `--dry-run`     | Prints the block without writing it                              |
+
+In a monorepo, keep the index in the root `AGENTS.md`, which every agent reads, and point the command at the app that installs Nyxwire: `npx @nyxwire/cli agents-md --cwd apps/web --file ../../AGENTS.md`. The paths in the block, and the command it gives agents, are relative to the file that holds it.
 
 Claude Code reads `CLAUDE.md`: add the line `@AGENTS.md` to it, or write the index there with `--file CLAUDE.md`.
 
@@ -57,10 +72,12 @@ claude mcp add --transport http nyxwire https://nyxwire.dissidence.ovh/mcp
 
 This site serves the same docs for language models, following [llmstxt.org](https://llmstxt.org):
 
+- [`/install.md`](/install.md): the install guide for coding agents
 - [`/llms.txt`](/llms.txt): the index, with a link to every file
 - [`/llms-full.txt`](/llms-full.txt): every package's docs in one document
 - [`/llms-small.txt`](/llms-small.txt): the flavors page and every package's overview, for small context windows
 - `/llms/<package>.txt`, such as [`/llms/vue.txt`](/llms/vue.txt): one package's docs
 - `/llms/<package>/<file>.md`, such as [`/llms/vue/index.md`](/llms/vue/index.md): one file
+- [`/llms/cli/index.md`](/llms/cli/index.md) and [`/llms/cli/mcp.md`](/llms/cli/mcp.md): this page and [MCP server](/getting-started/mcp/), as Markdown
 
 Paste one of these URLs into a chat, or give it to any tool that reads llms.txt.

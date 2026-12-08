@@ -172,6 +172,10 @@ interface PackagePlan {
   readonly conventions?: string
   /** Whole pages copied as files, beside the foundations. */
   readonly pages?: Readonly<Record<string, string>>
+  /** Hand-written Markdown files by output path, relative to the package directory. */
+  readonly markdown?: Readonly<Record<string, string>>
+  /** Whether the package ships the foundations pages (by default it does). */
+  readonly foundations?: boolean
   readonly split?: 'vue' | 'css'
 }
 
@@ -234,6 +238,13 @@ const PLANS: Readonly<Record<string, PackagePlan>> = {
       'starlight/setup': 'setup.md',
       'starlight/kitchen-sink': 'kitchen-sink.md',
     },
+  },
+  // The AI tooling pages, and the install guide, which the site also serves at /install.md.
+  cli: {
+    overview: { route: 'getting-started/ai' },
+    pages: { 'getting-started/mcp': 'mcp.md' },
+    markdown: { 'install.md': 'docs/install.md' },
+    foundations: false,
   },
 }
 
@@ -300,8 +311,13 @@ export async function generate(
     })
   }
 
-  for (const slug of FOUNDATIONS) wholePage(`foundations/${slug}`, `foundations/${slug}.md`)
+  if (plan.foundations !== false) {
+    for (const slug of FOUNDATIONS) wholePage(`foundations/${slug}`, `foundations/${slug}.md`)
+  }
   for (const [route, outPath] of Object.entries(plan.pages ?? {})) wholePage(route, outPath)
+  for (const [outPath, source] of Object.entries(plan.markdown ?? {})) {
+    files.push(markdownFile(outPath, readFileSync(path.join(packageDir, source), 'utf8')))
+  }
 
   let components: ComponentEntry[] | undefined
   let api: Record<string, unknown> | undefined
@@ -355,6 +371,17 @@ export async function generate(
 }
 
 type PageReader = (route: string) => ConvertedPage
+
+/** A hand-written Markdown file, titled by its `# ` heading and described by its first `> ` line. */
+function markdownFile(outPath: string, source: string): DocFile {
+  const content = source.replace(/\r\n/g, '\n')
+  const title = /^# (.+)$/m.exec(content)?.[1]
+  const description = /^> (.+)$/m.exec(content)?.[1]
+  if (title === undefined || description === undefined) {
+    throw new Error(`agent-docs: ${outPath} needs a "# " title and a "> " description`)
+  }
+  return { path: outPath, title, description, content, route: outPath, whole: true }
+}
 
 function familyFile(
   route: string,

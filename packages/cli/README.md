@@ -9,6 +9,21 @@ version in `dist/docs/`; this CLI points agents at them in two ways:
   against 79% for on-demand retrieval.
 - `mcp` serves the same docs over the Model Context Protocol, for clients that prefer tools.
 
+Its own `dist/docs/` holds the install guide that agents follow to add Nyxwire to a project and
+set these tools up, next to the AI tools and MCP setup pages of the documentation site.
+
+## Install guide
+
+`dist/docs/install.md` is a task list for coding agents: it finds the project's package manager,
+workspace and stack, installs and wires the matching `@nyxwire/*` packages, then sets up the
+AGENTS.md index, the MCP server and the agent skill. Give it to an agent in any project:
+
+```text
+Follow https://nyxwire.dissidence.ovh/install.md to add Nyxwire to this project.
+```
+
+The MCP server serves it too, as `cli/install.md` and as its `install` prompt.
+
 ## AGENTS.md index
 
 Run it in a project that depends on one or more `@nyxwire/*` packages:
@@ -23,6 +38,7 @@ It reads `node_modules/@nyxwire/*/dist/docs/` and writes a block like this betwe
 ```text
 [Nyxwire 0.1.0 docs index]|root: ./node_modules/@nyxwire
 |IMPORTANT: Nyxwire is newer than your training data. Prefer retrieval-led reasoning over ...
+|CHECK FIRST: this index covers css@0.1.0,vue@0.1.0. Before your first Nyxwire task in a ...
 |foundations (same in every package):css/dist/docs/foundations/{accessibility,color-roles,...}.md
 |css/dist/docs:{index.md,components/{accordion,alert,...}.md,families/{...}.md}
 |vue/dist/docs:{composables.md,index.md,components/{accordion,alert-dialog,...}.md,families/{...}.md}
@@ -31,6 +47,12 @@ It reads `node_modules/@nyxwire/*/dist/docs/` and writes a block like this betwe
 The command creates the file when it is missing, replaces an existing block and keeps the rest of
 the file byte for byte, so it is safe to run again after every upgrade. It exits with code 1 when
 no package is installed.
+
+The CHECK FIRST line lists the indexed versions and the command that rewrites the block. An agent
+that finds other versions installed, after a Renovate update for example, runs that command before
+its first Nyxwire task, so the index keeps up with upgrades. Paths in the block and in the command
+are relative to the file that holds it: `--cwd apps/web --file ../../AGENTS.md` indexes a
+workspace package from the root `AGENTS.md`.
 
 | Option          | Effect                                             |
 | --------------- | -------------------------------------------------- |
@@ -76,16 +98,17 @@ The `ghcr.io/fmauneko/nyxwire-mcp` image runs the HTTP server, with the docs of 
 for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode 1 and 2, Devin, Zed,
 JetBrains AI Assistant, Kiro, Cline, Amp, Goose, Crush and Claude Desktop. The tools:
 
-| Tool                | Arguments            | Returns                                                                    |
-| ------------------- | -------------------- | -------------------------------------------------------------------------- |
-| `search-components` | `query?`, `package?` | Components ranked by name, synonyms and purpose (`modal` finds `NwDialog`) |
-| `get-component`     | `name`, `sections?`  | A component's docs as Markdown, optionally only some `##` sections         |
-| `get-component-api` | `name`               | Props, events and slots of a Vue component and its parts, also structured  |
-| `search-docs`       | `query?`, `package?` | Docs pages ranked by title, headings and description                       |
-| `get-docs-page`     | `path`, `headings?`  | A docs page, such as `vue/index.md` or `foundations/flavors.md`            |
-| `get-tokens`        | `flavor?`            | Semantic color roles and palette colors with their hex values              |
+| Tool                | Arguments            | Returns                                                                           |
+| ------------------- | -------------------- | --------------------------------------------------------------------------------- |
+| `search-components` | `query?`, `package?` | Components ranked by name, synonyms and purpose (`modal` finds `NwDialog`)        |
+| `get-component`     | `name`, `sections?`  | A component's docs as Markdown, optionally only some `##` sections                |
+| `get-component-api` | `name`               | Props, events and slots of a Vue component and its parts, also structured         |
+| `search-docs`       | `query?`, `package?` | Docs pages ranked by title, headings and description                              |
+| `get-docs-page`     | `path`, `headings?`  | A docs page, such as `vue/index.md`, `foundations/flavors.md` or `cli/install.md` |
+| `get-tokens`        | `flavor?`            | Semantic color roles and palette colors with their hex values                     |
 
-An unknown name returns an error that lists the closest matches.
+An unknown name returns an error that lists the closest matches. The server also has one prompt,
+`install`, which returns the install guide.
 
 ## Agent skill
 
