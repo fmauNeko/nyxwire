@@ -49,6 +49,7 @@
     "@nyxwire/tailwind": "workspace:*",
     "@nyxwire/vue": "workspace:*",
     "@types/node": "catalog:",
+    "prettier": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

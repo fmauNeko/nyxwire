@@ -56,6 +56,8 @@ import { Aside, Steps } from '@astrojs/starlight/components'
 | `@nyxwire/tailwind/theme.css` | The theme only: colors, fonts, type scale, spacing, radius, shadows, easings, animations, motif utilities, variants |
 | `@nyxwire/vue/tailwind.css`   | An `@source` for the Vue package's `dist`, so Tailwind generates the classes its components use                     |
 
+The base styles load into Tailwind's `base` layer after its preflight and override it where both style an element: a bare `h1` gets the h1 role and a bare link the link color. Any class or utility still wins over them.
+
 The entry does not import the `nw-*` component classes. Use `theme.css` when another stylesheet already loads `@nyxwire/css` (or at least its tokens, fonts and base): the `animate-*` utilities run the `nw-*` keyframes defined in `@nyxwire/css/base.css`, so the theme-only form expects that base to be present.
 
 ## Runtime theming

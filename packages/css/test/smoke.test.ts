@@ -77,8 +77,8 @@ describe('type roles', () => {
   })
 
   it('give the heading element and its class one shared rule', () => {
-    expect(find(all, ':where(h1), .nw-h1')?.declarations['font-size']).toBe('var(--nw-text-4xl)')
-    expect(find(all, ':where(h6), .nw-h6')?.declarations['font-size']).toBe('var(--nw-text-base)')
+    expect(find(all, 'h1, .nw-h1')?.declarations['font-size']).toBe('var(--nw-text-4xl)')
+    expect(find(all, 'h6, .nw-h6')?.declarations['font-size']).toBe('var(--nw-text-base)')
   })
 })
 

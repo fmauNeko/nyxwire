@@ -259,7 +259,7 @@ Every heading level is one rule shared by the element and its class, so any tag 
 
 ## .nw-prose
 
-`nw-prose` gives bare elements their rhythm for long-form content: heading levels, list markers in the primary ink, blockquotes with hairlines, code on a well, tables with rules. Its descendant selectors stay inside `:where()`, so a role class or a component inside prose always wins.
+`nw-prose` gives bare elements their rhythm for long-form content: heading levels, list markers in the primary ink, blockquotes with hairlines, code on a well, tables with rules. Its descendant selectors add no class specificity, so a role class or a component inside prose always wins.
 
 <CssDemo label="Prose" code={prose} layout="stack" />
 

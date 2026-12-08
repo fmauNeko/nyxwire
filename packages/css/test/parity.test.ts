@@ -188,12 +188,12 @@ describe('long-form content', () => {
   })
 
   it.each([
-    [':where(.nw-prose) :where(h1)', 'font-size', '2.5em'],
-    [':where(.nw-prose) :where(h2)', 'border-block-end', '1px solid var(--nw-line)'],
-    [':where(.nw-prose) :where(h3)', 'font-size', '1.6em'],
-    [':where(.nw-prose) :where(h4)', 'font-size', '1.28em'],
-    [':where(.nw-prose) :where(h5)', 'font-size', '1.125em'],
-    [':where(.nw-prose) :where(h6)', 'text-transform', 'uppercase'],
+    [':where(.nw-prose) h1', 'font-size', '2.5em'],
+    [':where(.nw-prose) h2', 'border-block-end', '1px solid var(--nw-line)'],
+    [':where(.nw-prose) h3', 'font-size', '1.6em'],
+    [':where(.nw-prose) h4', 'font-size', '1.28em'],
+    [':where(.nw-prose) h5', 'font-size', '1.125em'],
+    [':where(.nw-prose) h6', 'text-transform', 'uppercase'],
     ['.nw-prose :where(h1 code, h2 code, h3 code)', 'font-size', '.8em'],
     ['.nw-prose :where(.nw-lead)', 'font-size', '1.25em'],
     ['.nw-prose :where(a:focus-visible)', 'border-radius', 'var(--nw-radius-xs)'],

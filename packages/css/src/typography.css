@@ -2,7 +2,7 @@
    carry any role. Roles and prose sit in the base layer, below every component; the
    single-purpose .nw-text-* classes sit in utilities, so they win over a component's own type. */
 @layer base {
-  :where(h1, h2, h3, h4, h5, h6),
+  :is(h1, h2, h3, h4, h5, h6),
   .nw-display,
   .nw-h1,
   .nw-h2,
@@ -23,32 +23,32 @@
     line-height: var(--nw-leading-none);
     letter-spacing: var(--nw-tracking-tighter);
   }
-  :where(h1),
+  h1,
   .nw-h1 {
     font-size: var(--nw-text-4xl);
     font-weight: 700;
     line-height: var(--nw-leading-tight);
     letter-spacing: var(--nw-tracking-tighter);
   }
-  :where(h2),
+  h2,
   .nw-h2 {
     font-size: var(--nw-text-3xl);
     font-weight: 700;
     line-height: var(--nw-leading-tight);
   }
-  :where(h3),
+  h3,
   .nw-h3 {
     font-size: var(--nw-text-2xl);
   }
-  :where(h4),
+  h4,
   .nw-h4 {
     font-size: var(--nw-text-xl);
   }
-  :where(h5),
+  h5,
   .nw-h5 {
     font-size: var(--nw-text-lg);
   }
-  :where(h6),
+  h6,
   .nw-h6 {
     font-size: var(--nw-text-base);
   }
@@ -75,7 +75,8 @@
   }
 
   /* Long-form content: gives bare elements their rhythm, markers and code styling. Descendant
-     selectors stay inside :where(), so a role class or a component inside prose wins. */
+     selectors add no class specificity, so a role class or a component inside prose wins. The
+     heading sizes tie the element roles above and win on source order. */
   .nw-prose {
     --_prose-measure: 68ch;
     --_prose-size: var(--nw-text-base);
@@ -104,24 +105,24 @@
     color: var(--nw-fg);
     scroll-margin-block-start: var(--nw-space-20);
   }
-  :where(.nw-prose) :where(h1) {
+  :where(.nw-prose) h1 {
     font-size: 2.5em;
   }
-  :where(.nw-prose) :where(h2) {
+  :where(.nw-prose) h2 {
     padding-block-end: var(--nw-space-2);
     border-block-end: 1px solid var(--nw-line);
     font-size: 2em;
   }
-  :where(.nw-prose) :where(h3) {
+  :where(.nw-prose) h3 {
     font-size: 1.6em;
   }
-  :where(.nw-prose) :where(h4) {
+  :where(.nw-prose) h4 {
     font-size: 1.28em;
   }
-  :where(.nw-prose) :where(h5) {
+  :where(.nw-prose) h5 {
     font-size: 1.125em;
   }
-  :where(.nw-prose) :where(h6) {
+  :where(.nw-prose) h6 {
     font-size: 1em;
     letter-spacing: var(--nw-tracking-wide);
     text-transform: uppercase;

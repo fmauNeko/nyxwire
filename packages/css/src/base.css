@@ -1,8 +1,9 @@
 @import './motion.css';
 @import './typography.css';
 
-/* Reset and element defaults. Element selectors sit inside :where(), so every rule here has zero
-   specificity and any class wins. */
+/* Reset and element defaults. Element selectors carry type specificity, the same as Tailwind's
+   preflight, which loads into this layer first, so these defaults win on source order and any
+   class still beats them. Attribute selectors stay inside :where(). */
 @layer base {
   *,
   ::before,
@@ -10,7 +11,7 @@
     box-sizing: border-box;
   }
 
-  :where(html) {
+  html {
     font-family: var(--nw-font-sans);
     line-height: var(--nw-leading-normal);
     text-size-adjust: 100%;
@@ -33,35 +34,35 @@
     caret-color: var(--nw-primary);
   }
 
-  :where(body) {
+  body {
     margin: 0;
     min-block-size: 100dvh;
   }
 
-  :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, pre, hr) {
+  :is(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, pre, hr) {
     margin: 0;
   }
-  :where(ul, ol, menu) {
+  :is(ul, ol, menu) {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  :where(p, li, dd, figcaption) {
+  :is(p, li, dd, figcaption) {
     text-wrap: pretty;
   }
 
-  :where(img, picture, video, canvas) {
+  :is(img, picture, video, canvas) {
     display: block;
     max-inline-size: 100%;
   }
-  :where(img, video) {
+  :is(img, video) {
     block-size: auto;
   }
-  :where(iframe) {
+  iframe {
     border: 0;
   }
 
-  :where(button, input, select, textarea, optgroup) {
+  :is(button, input, select, textarea, optgroup) {
     margin: 0;
     font: inherit;
     letter-spacing: inherit;
@@ -73,23 +74,23 @@
   :where(:disabled, [aria-disabled='true']) {
     cursor: not-allowed;
   }
-  :where(textarea) {
+  textarea {
     resize: vertical;
   }
-  :where(input, textarea)::placeholder {
+  :is(input, textarea)::placeholder {
     color: var(--nw-fg-faint);
     opacity: 1;
   }
-  :where(fieldset) {
+  fieldset {
     min-inline-size: 0;
     margin: 0;
     padding: 0;
     border: 0;
   }
-  :where(legend) {
+  legend {
     padding: 0;
   }
-  :where(table) {
+  table {
     border-collapse: collapse;
     border-spacing: 0;
   }
@@ -101,12 +102,12 @@
     background-color: var(--nw-selection);
   }
 
-  :where(:focus-visible) {
+  :focus-visible {
     outline: var(--nw-ring-width) solid var(--nw-ring);
     outline-offset: var(--nw-ring-offset);
   }
 
-  :where(a) {
+  a {
     color: var(--nw-link);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
@@ -114,45 +115,45 @@
     text-underline-offset: 0.2em;
     transition: text-decoration-color var(--nw-duration-fast) var(--nw-ease-standard);
   }
-  :where(a):hover {
+  a:hover {
     text-decoration-color: currentColor;
   }
 
-  :where(b, strong) {
+  :is(b, strong) {
     font-weight: 600;
   }
-  :where(code, kbd, samp, pre) {
+  :is(code, kbd, samp, pre) {
     font-family: var(--nw-font-mono);
     font-size: 0.875em;
   }
-  :where(pre) {
+  pre {
     overflow: auto;
   }
-  :where(abbr[title]) {
+  abbr:where([title]) {
     text-decoration: underline dotted;
     text-decoration-color: var(--nw-line-bright);
   }
-  :where(mark) {
+  mark {
     padding-inline: var(--nw-space-0-5);
     border-radius: var(--nw-radius-xs);
     color: inherit;
     background-color: color-mix(in oklab, var(--nw-warning) 30%, transparent);
   }
-  :where(hr) {
+  hr {
     block-size: 0;
     border: 0;
     border-block-start: 1px solid var(--nw-line);
   }
-  :where(sub, sup) {
+  :is(sub, sup) {
     position: relative;
     font-size: 0.75em;
     line-height: 0;
     vertical-align: baseline;
   }
-  :where(sub) {
+  sub {
     inset-block-end: -0.25em;
   }
-  :where(sup) {
+  sup {
     inset-block-start: -0.5em;
   }
 }

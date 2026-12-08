@@ -10,6 +10,7 @@ import {
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
+import { format } from 'prettier'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { agentsMd, applyIndex, compressFiles, END_MARKER, START_MARKER } from '../src/agents-md.ts'
 import type { DataIndex } from '../src/data.ts'
@@ -67,14 +68,16 @@ describe('nyxwire agents-md', () => {
     install('vue', ['index.md', 'composables.md', 'components/dialog.md', 'foundations/flavors.md'])
     expect(run()).toBe(0)
     const lines = agents().split('\n')
-    expect(lines.slice(0, 2)).toEqual([
+    expect(lines.slice(0, 3)).toEqual([
       START_MARKER,
+      '',
       '[Nyxwire 0.1.0 docs index]|root: ./node_modules/@nyxwire',
     ])
-    expect(lines.slice(-5)).toEqual([
+    expect(lines.slice(-6)).toEqual([
       '|foundations (same in every package):css/dist/docs/foundations/{flavors}.md',
       '|css/dist/docs:{index.md,components/{button,dialog}.md}',
       '|vue/dist/docs:{composables.md,index.md,components/{dialog}.md}',
+      '',
       END_MARKER,
       '',
     ])
@@ -97,7 +100,7 @@ describe('nyxwire agents-md', () => {
     )
     expect(run()).toBe(0)
     const first = agents()
-    expect(first.startsWith(`${before}${START_MARKER}\n[Nyxwire 0.1.0 docs index]`)).toBe(true)
+    expect(first.startsWith(`${before}${START_MARKER}\n\n[Nyxwire 0.1.0 docs index]`)).toBe(true)
     expect(first.endsWith(`${END_MARKER}${after}`)).toBe(true)
     expect(first).not.toContain('old index')
     expect(run()).toBe(0)
@@ -110,6 +113,14 @@ describe('nyxwire agents-md', () => {
     writeFileSync(path.join(project, 'AGENTS.md'), '# Project')
     run()
     expect(agents().startsWith(`# Project\n\n${START_MARKER}\n`)).toBe(true)
+  })
+
+  it('writes the block in the shape Prettier gives Markdown, so formatting keeps it current', async () => {
+    install('css', ['index.md', 'foundations/flavors.md'])
+    writeFileSync(path.join(project, 'AGENTS.md'), '# Project\n\nRules first.\n')
+    run()
+    const written = agents()
+    expect(await format(written, { parser: 'markdown' })).toBe(written)
   })
 
   it('writes nothing on a dry run', () => {
