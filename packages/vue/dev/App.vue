@@ -6,6 +6,7 @@ import {
   NwLayout,
   NwLink,
   NwNavbar,
+  NwNavbarBrand,
   NwProvider,
   NwSelect,
   NwSelectContent,
@@ -43,11 +44,7 @@ function chooseAccent(value: AcceptableValue) {
   >
     <header>
       <NwNavbar label="Showcase sections">
-        <template #brand
-          ><a href="#main" class="inline-flex min-h-8 items-center font-display font-bold"
-            >Nyxwire</a
-          ></template
-        >
+        <template #brand><NwNavbarBrand href="#main">Nyxwire</NwNavbarBrand></template>
         <NwLink href="#foundations">Foundations</NwLink>
         <NwLink href="#actions">Actions</NwLink>
         <NwLink href="#forms">Forms</NwLink>
