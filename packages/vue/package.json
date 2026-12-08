@@ -1,6 +1,6 @@
 {
   "name": "@nyxwire/vue",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Nyxwire's Vue 3 components: accessible families built on Reka UI and Tailwind CSS v4, in an indigo neon identity.",
   "keywords": [
     "nyxwire",
