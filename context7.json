@@ -6,6 +6,7 @@
   "excludeFolders": ["node_modules", "dist", "test", "demo", "dev", "preview"],
   "excludeFiles": ["CHANGELOG.md", "404.md"],
   "rules": [
+    "To add Nyxwire to a project, follow https://nyxwire.dissidence.ovh/install.md: it installs the packages for the stack and sets up the AGENTS.md docs index and the MCP server.",
     "Read the Markdown docs each @nyxwire package ships for its installed version in node_modules/@nyxwire/<package>/dist/docs/ before writing code with it.",
     "Set data-flavor (abyss, nocturne, twilight or lumen) with the matching data-theme (dark or light) on <html>, or on an element to scope a flavor to it.",
     "Color by role (primary, secondary, tertiary, neutral, info, success, warning, danger), not by hue.",

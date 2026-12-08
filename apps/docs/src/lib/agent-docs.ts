@@ -3,7 +3,15 @@ import { join } from 'node:path'
 
 // The packages whose builds write Markdown docs for coding agents into dist/docs; the site serves
 // the same files to language models at /llms.txt, /llms-full.txt and /llms/<package>/.
-export const docPackages = ['palette', 'css', 'tailwind', 'vue', 'astro', 'starlight'] as const
+export const docPackages = [
+  'palette',
+  'css',
+  'tailwind',
+  'vue',
+  'astro',
+  'starlight',
+  'cli',
+] as const
 export type DocPackage = (typeof docPackages)[number]
 
 export interface DocFile {
@@ -21,9 +29,10 @@ export interface PackageDocs {
 }
 
 export const summary =
-  'Nyxwire is an indigo neon design system: @nyxwire/palette (colors), @nyxwire/css (plain-CSS nw-* components), @nyxwire/tailwind (a Tailwind CSS 4 theme), @nyxwire/vue (Vue 3 Nw* components built on Reka UI), @nyxwire/astro (an Astro integration) and @nyxwire/starlight (a Starlight theme).'
+  'Nyxwire is an indigo neon design system: @nyxwire/palette (colors), @nyxwire/css (plain-CSS nw-* components), @nyxwire/tailwind (a Tailwind CSS 4 theme), @nyxwire/vue (Vue 3 Nw* components built on Reka UI), @nyxwire/astro (an Astro integration) and @nyxwire/starlight (a Starlight theme), plus @nyxwire/cli, which gives coding agents these docs.'
 
 export const details = [
+  'To add Nyxwire to a project and set up its AI tooling, a coding agent follows the install guide at https://nyxwire.dissidence.ovh/install.md.',
   'Every @nyxwire package ships these docs for its exact version in `node_modules/@nyxwire/<package>/dist/docs/`. In a project, `npx @nyxwire/cli agents-md` indexes them in AGENTS.md and `npx @nyxwire/cli mcp` serves them over MCP; https://nyxwire.dissidence.ovh/mcp hosts the same MCP server.',
   'Flavors are `abyss`, `nocturne` (the default) and `twilight`, which are dark, and `lumen`, which is light; select them with the `data-flavor` and `data-theme` attributes.',
 ].join('\n\n')

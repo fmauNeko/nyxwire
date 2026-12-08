@@ -16,9 +16,11 @@ The Nyxwire [Model Context Protocol](https://modelcontextprotocol.io) server giv
 
 The hosted server speaks [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#streamable-http), with no sign-in and no session. The local server runs over stdio and bundles its docs, so it also works offline; to match the docs to the version your project installs, run `npx -y @nyxwire/cli@<version> mcp`.
 
+Agents can read this page as Markdown, at [`/llms/cli/mcp.md`](/llms/cli/mcp.md). The [install guide](/install.md) sets the server up for the agent that follows it, along with the rest of Nyxwire.
+
 ## Set up your agent
 
-Each agent below has a **Hosted** and a **Local** tab, and the tab you pick applies to the whole page. `nyxwire` is the name the agent shows for the server; any name works.
+Each agent below has a **Hosted** and a **Local** setup. On this site they are tabs, and the tab you pick applies to the whole page. `nyxwire` is the name the agent shows for the server; any name works.
 
 ### Claude Code
 
@@ -549,16 +551,18 @@ The file is in `~/Library/Application Support/Claude/` on macOS and in `%APPDATA
 
 ## Tools
 
-| Tool                | Arguments            | Returns                                                                    |
-| ------------------- | -------------------- | -------------------------------------------------------------------------- |
-| `search-components` | `query?`, `package?` | Components ranked by name, synonyms and purpose (`modal` finds `NwDialog`) |
-| `get-component`     | `name`, `sections?`  | A component's docs as Markdown, optionally only some `##` sections         |
-| `get-component-api` | `name`               | Props, events and slots of a Vue component and its parts, also structured  |
-| `search-docs`       | `query?`, `package?` | Docs pages ranked by title, headings and description                       |
-| `get-docs-page`     | `path`, `headings?`  | A docs page, such as `vue/index.md` or `foundations/flavors.md`            |
-| `get-tokens`        | `flavor?`            | Semantic color roles and palette colors with their hex values              |
+| Tool                | Arguments            | Returns                                                                           |
+| ------------------- | -------------------- | --------------------------------------------------------------------------------- |
+| `search-components` | `query?`, `package?` | Components ranked by name, synonyms and purpose (`modal` finds `NwDialog`)        |
+| `get-component`     | `name`, `sections?`  | A component's docs as Markdown, optionally only some `##` sections                |
+| `get-component-api` | `name`               | Props, events and slots of a Vue component and its parts, also structured         |
+| `search-docs`       | `query?`, `package?` | Docs pages ranked by title, headings and description                              |
+| `get-docs-page`     | `path`, `headings?`  | A docs page, such as `vue/index.md`, `foundations/flavors.md` or `cli/install.md` |
+| `get-tokens`        | `flavor?`            | Semantic color roles and palette colors with their hex values                     |
 
-An unknown name returns an error that lists the closest matches. The server also sends instructions that tell the agent to search before it writes Nyxwire code.
+An unknown name returns an error that lists the closest matches. The server also sends instructions that tell the agent to search before it writes Nyxwire code, and to follow the install guide, `cli/install.md`, to set a project up.
+
+The server has one prompt, `install`, which hands the agent the [install guide](/install.md). Claude Code lists it as `/mcp__nyxwire__install`.
 
 ## Run your own server
 

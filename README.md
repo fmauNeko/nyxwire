@@ -95,7 +95,8 @@ export default defineConfig({
 
 Every package ships Markdown docs for its exact version in `dist/docs/`, generated from the documentation site and from the component types, so coding agents read the API instead of guessing it:
 
-- `npx @nyxwire/cli agents-md` writes an index of the installed packages' docs into `AGENTS.md`.
+- Give a coding agent [`/install.md`](https://nyxwire.dissidence.ovh/install.md), the install guide: it adds the packages that fit the project and sets up the tools below.
+- `npx @nyxwire/cli agents-md` writes an index of the installed packages' docs into `AGENTS.md`, which agents refresh after an upgrade.
 - `npx skills add fmauNeko/nyxwire` installs the `nyxwire` agent skill; `npx skills sync` links the copy that ships in `@nyxwire/css`.
 - An MCP server serves the docs to agents: hosted at `https://nyxwire.dissidence.ovh/mcp`, or run with `npx @nyxwire/cli mcp`.
 - [`/llms.txt`](https://nyxwire.dissidence.ovh/llms.txt) and [`/llms-full.txt`](https://nyxwire.dissidence.ovh/llms-full.txt) serve them to chat assistants.
