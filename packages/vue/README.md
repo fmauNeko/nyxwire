@@ -75,16 +75,20 @@ const zone = ref('north')
 
 `NwProvider` sets up Reka's configuration (SSR-safe ids, direction, locale), the tooltip provider and the toast provider:
 
-| Prop             | Default   | Effect                                       |
-| ---------------- | --------- | -------------------------------------------- |
-| `v-model:flavor` | inherited | Flavor scoped to the subtree (`data-flavor`) |
-| `v-model:accent` | inherited | Accent scoped to the subtree (`data-accent`) |
-| `dir`            | `'ltr'`   | Reading direction for every primitive        |
-| `locale`         | `'en'`    | Locale for every primitive, dates included   |
-| `tooltipDelay`   | `300`     | Tooltip open delay in ms                     |
-| `toastDuration`  | `5000`    | Toast visible duration in ms                 |
+| Prop                  | Default          | Effect                                                                |
+| --------------------- | ---------------- | --------------------------------------------------------------------- |
+| `v-model:flavor`      | inherited        | Flavor scoped to the subtree (`data-flavor`)                          |
+| `v-model:accent`      | inherited        | Accent scoped to the subtree (`data-accent`)                          |
+| `dir`                 | `'ltr'`          | Reading direction for every primitive                                 |
+| `locale`              | `'en'`           | Locale for every primitive, dates included                            |
+| `teleportTo`          | inherited        | Where the overlays inside render (selector or element), else `body`   |
+| `tooltipDelay`        | `300`            | Tooltip open delay in ms                                              |
+| `tooltipSkipDelay`    | `300`            | Time after a tooltip closes during which another opens at once, in ms |
+| `toastDuration`       | `5000`           | Toast visible duration in ms                                          |
+| `toastLabel`          | `'Notification'` | Words screen readers announce before each toast                       |
+| `toastSwipeDirection` | `'right'`        | Swipe that dismisses a toast                                          |
 
-A provider without `flavor` or `accent` inherits the nearest outer provider, or the flavor set on the document. Overlays read the nearest provider even when their content teleports out of the subtree. Every component takes a `class` prop merged with tailwind-merge, so your utilities override the defaults cleanly. `cn()` and `tv()` (tailwind-variants preconfigured with the Nyxwire merge rules) are exported for your own components.
+A provider without `flavor` or `accent` inherits the nearest outer provider, or the flavor set on the document. Overlays read the nearest provider even when their content teleports out of the subtree; `teleportTo` renders them somewhere other than `<body>`, such as inside a section themed with its own `data-flavor`. Nested providers inherit it, and a component's own portal target wins. Every component takes a `class` prop merged with tailwind-merge, so your utilities override the defaults cleanly. `cn()` and `tv()` (tailwind-variants preconfigured with the Nyxwire merge rules) are exported for your own components.
 
 ## Components
 

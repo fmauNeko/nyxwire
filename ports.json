@@ -17,10 +17,6 @@
       "status": "deferred",
       "reason": "Optional: a cache directory per concurrent Vue browser test run."
     },
-    "d955919c4853b0ba454ed38cf908a024bb66e206": {
-      "status": "pending",
-      "reason": "Let NwProvider set the portal target of every overlay inside it (Reka's teleportTo)."
-    },
     "390ef335ce5dc54f786eb5953a5d1b30cb39bafb": {
       "status": "deferred",
       "reason": "Optional: one tsconfig per Vue family, for faster local type checks."

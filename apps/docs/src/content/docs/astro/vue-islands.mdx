@@ -106,7 +106,9 @@ const flavor = ref<FlavorName>('abyss')
 <Aside>
   Select lists, menus, dialogs and other popups render through portals into `<body>`, outside that
   scope. Their content re-applies the provider's `data-flavor` and `data-accent`, so a scoped
-  island's popups keep its flavor.
+  island's popups keep its flavor. An island inside a page section themed with its own
+  `data-flavor` has no provider flavor to re-apply: give its `NwProvider` a `teleportTo` inside that
+  section, such as `teleport-to="#console"`, and the popups render there, in the section's colors.
 </Aside>
 
 ## Server rendering

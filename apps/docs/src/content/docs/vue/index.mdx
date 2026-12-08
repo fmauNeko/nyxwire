@@ -84,16 +84,22 @@ This is `NwFlavorSelect` on its own, hydrated as an Astro island: it sets the fl
 
 `NwProvider` wraps Reka's `ConfigProvider`, `TooltipProvider` and `ToastProvider`, and renders one `div` that carries the scope. Put one at the root of every Vue app, and one in every Astro island, since each island is its own app.
 
-| Prop             | Default   | Effect                                                                        |
-| ---------------- | --------- | ----------------------------------------------------------------------------- |
-| `v-model:flavor` | inherited | Scopes a flavor to the subtree with `data-flavor` on the provider's wrapper   |
-| `v-model:accent` | inherited | Scopes an accent to the subtree with `data-accent` (`indigo`, `volt`, `ice`…) |
-| `dir`            | `'ltr'`   | Reading direction for every Reka primitive, also set as `dir` on the wrapper  |
-| `locale`         | `'en'`    | Locale for every Reka primitive, dates included, also set as `lang`           |
-| `tooltipDelay`   | `300`     | Tooltip open delay in ms                                                      |
-| `toastDuration`  | `5000`    | How long a toast stays visible, in ms                                         |
+| Prop                  | Default          | Effect                                                                        |
+| --------------------- | ---------------- | ----------------------------------------------------------------------------- |
+| `v-model:flavor`      | inherited        | Scopes a flavor to the subtree with `data-flavor` on the provider's wrapper   |
+| `v-model:accent`      | inherited        | Scopes an accent to the subtree with `data-accent` (`indigo`, `volt`, `ice`…) |
+| `dir`                 | `'ltr'`          | Reading direction for every Reka primitive, also set as `dir` on the wrapper  |
+| `locale`              | `'en'`           | Locale for every Reka primitive, dates included, also set as `lang`           |
+| `teleportTo`          | inherited        | Where the overlays inside render: a selector or an element, else `body`       |
+| `tooltipDelay`        | `300`            | Tooltip open delay in ms                                                      |
+| `tooltipSkipDelay`    | `300`            | How long after a tooltip closes another one opens without the delay, in ms    |
+| `toastDuration`       | `5000`           | How long a toast stays visible, in ms                                         |
+| `toastLabel`          | `'Notification'` | Words screen readers announce before each toast                               |
+| `toastSwipeDirection` | `'right'`        | Swipe that dismisses a toast: `up`, `down`, `left` or `right`                 |
 
-A provider without `flavor` or `accent` inherits the nearest outer provider, or the flavor set on the document. Overlays read the nearest provider even when their content teleports out of the subtree, so a dialog opened from a `twilight` panel is `twilight` too. Other attributes (`class`, `id`, `data-*`) land on the wrapper. The provider also hands Vue's `useId` to Reka, so generated ids match between the server render and hydration, and it owns the toast queue that `useToast()` and `NwToaster` share.
+A provider without `flavor` or `accent` inherits the nearest outer provider, or the flavor set on the document. Overlays read the nearest provider even when their content teleports out of the subtree, so a dialog opened from a `twilight` panel is `twilight` too.
+
+Overlays (dialogs, sheets, drawers, popovers, tooltips, menus, hover cards, toasts and the pickers' lists) render in `<body>`. `teleportTo` renders every overlay inside the provider at another place, for example inside a page section themed with its own `data-flavor`, whose colors they then take. A nested provider inherits the target, and a component's own portal target, such as `portalProps.to` on `NwSelectContent`, still wins. Other attributes (`class`, `id`, `data-*`) land on the wrapper. The provider also hands Vue's `useId` to Reka, so generated ids match between the server render and hydration, and it owns the toast queue that `useToast()` and `NwToaster` share.
 
 ```vue
 <NwProvider flavor="lumen" accent="volt" class="rounded-lg p-6">
