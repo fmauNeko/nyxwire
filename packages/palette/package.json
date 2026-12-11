@@ -1,6 +1,6 @@
 {
   "name": "@nyxwire/palette",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Nyxwire's indigo neon palette: four flavors of 24 colors as hex, RGB, HSL and OKLCH, in JavaScript, JSON and CSS.",
   "keywords": [
     "nyxwire",
