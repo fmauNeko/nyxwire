@@ -1,5 +1,14 @@
 # @nyxwire/vue
 
+## 0.1.3
+
+### Patch Changes
+
+- a41b772: `NwFlavorSelect` on its own (no `v-model`, no `@update:model-value` listener, no provider that scopes a flavor) now controls the page flavor through `useFlavor()`. It offers Auto, which stores the `auto` preference and follows the system's light or dark appearance live, and it shows a flavor chosen elsewhere on the page, by `useFlavor()` or the Astro and Starlight flavor runtimes. A select bound to a flavor, listened to, or inside a flavor scope still lists the four flavors, and its `update:modelValue` payload is still a flavor name.
+- 1cccc7a: `NwProvider` takes `teleportTo`, a selector or element where every overlay inside it renders instead of `<body>`: dialogs, sheets, drawers, popovers, tooltips, menus, hover cards, toasts and the pickers' lists. Overlays opened in a part of the page themed with its own `data-flavor` can now render inside it, in its colors. Nested providers inherit the target, and a component's own portal target, such as `portalProps.to` on `NwSelectContent`, still wins. `NwProvider` also passes `tooltipSkipDelay`, `toastLabel` and `toastSwipeDirection` to Reka's tooltip and toast providers.
+- @nyxwire/palette@0.1.3
+  - @nyxwire/tailwind@0.1.3
+
 ## 0.1.2
 
 ### Patch Changes

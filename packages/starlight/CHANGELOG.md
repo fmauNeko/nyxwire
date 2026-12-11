@@ -1,5 +1,13 @@
 # @nyxwire/starlight
 
+## 0.1.3
+
+### Patch Changes
+
+- @nyxwire/astro@0.1.3
+  - @nyxwire/css@0.1.3
+  - @nyxwire/palette@0.1.3
+
 ## 0.1.2
 
 ### Patch Changes

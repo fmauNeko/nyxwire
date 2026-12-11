@@ -1,6 +1,6 @@
 {
   "name": "@nyxwire/tailwind",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Nyxwire's Tailwind CSS v4 theme: palette and role colors, fonts, motif utilities and class merging.",
   "keywords": [
     "nyxwire",

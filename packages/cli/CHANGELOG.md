@@ -1,5 +1,11 @@
 # @nyxwire/cli
 
+## 0.1.3
+
+### Patch Changes
+
+- c4f99c5: The `sections` filter of `get-component`, the `headings` filter of `get-docs-page` and the headings `search-docs` ranks pages on now come from one Markdown parser that skips fenced code. A `##` line in an example no longer starts a section, an outer fence stays open across a shorter fence inside it, an unclosed fence runs to the end of the page, and a last heading without a trailing newline keeps its full name.
+
 ## 0.1.2
 
 ### Patch Changes
