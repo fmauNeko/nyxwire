@@ -37,7 +37,7 @@ catalog:
   '@astrojs/check': 0.9.12
   astro-expressive-code: 0.44.4
   '@expressive-code/core': 0.44.4
-  '@lucide/vue': 1.88.0
+  '@lucide/vue': 1.89.0
   '@changesets/cli': 3.1.0
   '@modelcontextprotocol/sdk': 1.32.2
   vue-component-meta: 3.4.1
