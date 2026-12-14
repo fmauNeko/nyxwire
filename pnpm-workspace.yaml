@@ -31,7 +31,7 @@ catalog:
   playwright: 1.66.0
   axe-core: 4.14.1
   vue-tsc: 3.4.1
-  '@astrojs/starlight': 0.43.2
+  '@astrojs/starlight': 0.43.3
   '@astrojs/vue': 7.1.7
   '@astrojs/mdx': 8.2.0
   '@astrojs/check': 0.9.12
