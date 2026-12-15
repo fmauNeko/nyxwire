@@ -42,7 +42,7 @@ jobs:
       # "none" otherwise.
       - name: Select mode
         id: mode
-        uses: changesets/action/select-mode@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
 
   version:
     name: Version pull request
@@ -69,7 +69,7 @@ jobs:
         run: pnpm install --frozen-lockfile
       # Commits through the GitHub API, so the version commit is signed and needs no git credentials.
       - name: Open or update the version pull request
-        uses: changesets/action/version@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           script: pnpm version-packages
           commit-message: 'chore(release): version packages'
@@ -101,7 +101,7 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Build and publish
-        uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           script: pnpm release
           create-github-releases: true
