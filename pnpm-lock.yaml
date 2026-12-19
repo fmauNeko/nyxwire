@@ -214,8 +214,8 @@ catalogs:
       specifier: ^3.12.4
       version: 3.12.4
     '@lucide/vue':
-      specifier: 1.92.0
-      version: 1.92.0
+      specifier: 1.93.0
+      version: 1.93.0
     '@modelcontextprotocol/sdk':
       specifier: 1.32.2
       version: 1.32.2
@@ -335,7 +335,7 @@ importers:
         version: 7.1.7(@types/node@26.6.12)(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))(jiti@2.7.0)(vue@3.5.47(typescript@6.0.3))(yaml@2.9.1)
       '@lucide/vue':
         specifier: 'catalog:'
-        version: 1.92.0(vue@3.5.47(typescript@6.0.3))
+        version: 1.93.0(vue@3.5.47(typescript@6.0.3))
       '@nyxwire/astro':
         specifier: workspace:*
         version: link:../../packages/astro
@@ -570,7 +570,7 @@ importers:
         version: 3.12.4
       '@lucide/vue':
         specifier: 'catalog:'
-        version: 1.92.0(vue@3.5.47(typescript@6.0.3))
+        version: 1.93.0(vue@3.5.47(typescript@6.0.3))
       '@nyxwire/palette':
         specifier: workspace:*
         version: link:../palette
@@ -1389,8 +1389,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lucide/vue@1.92.0':
-    resolution: {integrity: sha512-g37eh1FB/kEze7/wMzWtlugd/sbYkFN2mvSMARAP+ecpo0PdzA2MnazH/9VoE1kp01nedh4Nc5OYnbMGSO689Q==}
+  '@lucide/vue@1.93.0':
+    resolution: {integrity: sha512-HAXDK6MXfZ7LZHb/+7U+ILW9u6fbupeJY+gjXE4welm8mJqSK5ahlmOok+9jmCxCLVchJc6ZnYlY8UcysAduUw==}
     peerDependencies:
       vue: '>=3.0.1'
 
@@ -5021,7 +5021,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lucide/vue@1.92.0(vue@3.5.47(typescript@6.0.3))':
+  '@lucide/vue@1.93.0(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       vue: 3.5.47(typescript@6.0.3)
 
