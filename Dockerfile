@@ -12,7 +12,7 @@
 # The build output is JavaScript and static files, so the build stages always run on the build
 # machine's platform: a multi-platform build compiles once, and only the runtime stages differ per
 # target platform.
-FROM --platform=$BUILDPLATFORM node:26-trixie-slim@sha256:93330489917cc57bb5e8a42bed374e39b892d93bb7b8389b61e2a139f434016c AS build
+FROM --platform=$BUILDPLATFORM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build
 ENV CI=true ASTRO_TELEMETRY_DISABLED=1
 WORKDIR /repo
 
