@@ -11,9 +11,9 @@ resources:
 images:
   - name: nyxwire-mcp
     newName: ghcr.io/fmauneko/nyxwire-mcp
-    newTag: sha-511e9d5
-    digest: sha256:27800288fe444dc5be7934eef901cf97b9f9629d79c0b9b6f0691974c83a2951
+    newTag: sha-9a56878
+    digest: sha256:e6beef36ee6394c06d436fb5f434d35cb2329560bb959e4f0e098d779772ebd5
   - name: nyxwire
     newName: ghcr.io/fmauneko/nyxwire
-    newTag: sha-511e9d5
-    digest: sha256:715194d03bb37a3ff5a7ff81f38060b0a1fc0163d48cf19e0bd706af4c4573af
+    newTag: sha-9a56878
+    digest: sha256:3002d63a089f73c33779469897fa9c7d79317f4b0713ebf065e0b054892c573d
