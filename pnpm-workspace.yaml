@@ -19,7 +19,7 @@ catalog:
   '@tailwindcss/vite': 4.3.5
   tailwind-merge: 3.7.3
   tailwind-variants: 4.1.0
-  astro: 7.5.2
+  astro: 7.5.3
   vue: 3.5.48
   reka-ui: 2.12.0
   '@internationalized/date': ^3.12.4
@@ -33,7 +33,7 @@ catalog:
   vue-tsc: 3.4.4
   '@astrojs/starlight': 0.43.4
   '@astrojs/vue': 7.1.7
-  '@astrojs/mdx': 8.2.0
+  '@astrojs/mdx': 8.2.1
   '@astrojs/check': 0.9.12
   astro-expressive-code: 0.44.4
   '@expressive-code/core': 0.44.4
