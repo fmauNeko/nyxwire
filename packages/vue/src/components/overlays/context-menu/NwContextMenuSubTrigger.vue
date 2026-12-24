@@ -5,6 +5,7 @@ import { ChevronRight } from '@lucide/vue'
 import { ContextMenuSubTrigger, useForwardProps, type ContextMenuSubTriggerProps } from 'reka-ui'
 import { menu } from '../../../theme/menu.js'
 import { cn } from '../../../utils/index.js'
+import { enterSubmenu } from '../../../utils/enterSubmenu.js'
 
 /** Item that opens a submenu (ArrowRight, Enter or hover); stays highlighted while it is open. */
 export interface NwContextMenuSubTriggerProps extends ContextMenuSubTriggerProps {
@@ -19,7 +20,11 @@ const ui = computed(() => menu({ inset: props.inset }))
 </script>
 
 <template>
-  <ContextMenuSubTrigger v-bind="forwarded" :class="cn(ui.item(), props.class)">
+  <ContextMenuSubTrigger
+    v-bind="forwarded"
+    :class="cn(ui.item(), props.class)"
+    @keydown="enterSubmenu"
+  >
     <slot />
     <ChevronRight :class="ui.subIcon()" aria-hidden="true" />
   </ContextMenuSubTrigger>
