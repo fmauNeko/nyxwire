@@ -125,7 +125,7 @@ pnpm check:contrast # the palette contrast, accent-distance and identity gate
 | `pnpm build:css`, `pnpm build:tailwind`, `pnpm build:vue`, `pnpm build:astro`, `pnpm build:starlight` | Rebuild one package and the packages it depends on                                            |
 | `pnpm format`, `pnpm format:check`                                                                    | Prettier                                                                                      |
 
-The `build:*` scripts take a lock in `.locks/`, so several builds started at the same time write their output one after another. Vue browser tests need Playwright's Chromium once: `pnpm --filter @nyxwire/vue exec playwright install chromium`. The docs build for https://nyxwire.dissidence.ovh; set `SITE_URL` to build them for another host. CI ([`.github/workflows/ci.yaml`](.github/workflows/ci.yaml)) runs these gates, plus `astro check` on the docs, on every pull request and every push to `main`.
+The `build:*` scripts take a lock in `.locks/`, so several builds started at the same time write their output one after another. Vue browser tests need Playwright's Chromium once: `pnpm --filter @nyxwire/vue exec playwright install chromium`. The docs build for https://nyxwire.dissidence.ovh; set `SITE_URL` to build them for another host. CI ([`.github/workflows/ci.yaml`](.github/workflows/ci.yaml)) runs these gates, plus `pnpm format:check` and `astro check` on the docs, on every pull request and every push to `main`.
 
 ```text
 packages/

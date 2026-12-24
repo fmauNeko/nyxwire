@@ -1,8 +1,8 @@
 name: CI
 
-# The gates every change has to pass: the build, the type checks (the docs app included), the tests
-# (the Vue suite runs in headless Chromium), the palette contrast gate and the docs build. Renovate
-# automerges an update only once they pass.
+# The gates every change has to pass: the Prettier check, the build, the type checks (the docs app
+# included), the tests (the Vue suite runs in headless Chromium), the palette contrast gate and the
+# docs build. Renovate automerges an update only once they pass.
 on:
   pull_request:
   push:
@@ -37,6 +37,8 @@ jobs:
           cache: pnpm
       - name: Install
         run: pnpm install --frozen-lockfile
+      - name: Format check
+        run: pnpm format:check
       - name: Install Chromium for the Vue tests
         run: pnpm --filter @nyxwire/vue exec playwright install --with-deps chromium
       - name: Build
