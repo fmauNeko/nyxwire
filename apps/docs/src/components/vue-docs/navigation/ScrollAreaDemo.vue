@@ -24,8 +24,7 @@ const lines = Array.from({ length: 20 }, (_, index) => ({
           <li v-for="line in lines" :key="line.id" class="px-4 py-2 text-sm text-fg-muted">
             <span class="me-3 font-mono tabular-nums text-fg-subtle">{{
               String(line.id).padStart(2, '0')
-            }}</span
-            >{{ line.text }}
+            }}</span>{{ line.text }}
           </li>
         </ul>
       </NwScrollAreaViewport>

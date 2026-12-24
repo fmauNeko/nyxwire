@@ -90,8 +90,7 @@ const requests = [
             >
               <span class="me-4 font-mono text-fg-subtle">{{
                 String(index + 1).padStart(2, '0')
-              }}</span
-              >{{ request }} / north relay / served from edge cache
+              }}</span>{{ request }} / north relay / served from edge cache
             </li>
           </ul></NwScrollAreaViewport
         >

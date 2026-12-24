@@ -74,8 +74,9 @@ function removeRegions(values: unknown[]) {
       @remove="removeRegions"
     >
       <NwTagGroupItem v-for="region in regions" :key="region" :value="region" :text-value="region">
-        <NwTagGroupItemText>{{ region }}</NwTagGroupItemText
-        ><NwTagGroupItemDelete :label="`Remove ${region}`" />
+        <NwTagGroupItemText>{{ region }}</NwTagGroupItemText><NwTagGroupItemDelete
+          :label="`Remove ${region}`"
+        />
       </NwTagGroupItem>
       <NwTagGroupItem value="locked" text-value="Locked region" disabled>
         <NwTagGroupItemText>Locked region</NwTagGroupItemText><NwTagGroupItemDelete />
